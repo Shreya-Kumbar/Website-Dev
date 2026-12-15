@@ -31,3 +31,53 @@ create policy settings on public.shop_details for update to authenticated using(
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('catalog','catalog',true,3145728,array['image/jpeg','image/png','image/webp']);
 create policy upload_catalog on storage.objects for insert to authenticated with check(bucket_id='catalog' and public.is_store_admin() and name ~ '^[a-f0-9-]+[.](jpeg|png|webp)$');
 commit;
+alter table public.products
+  add column if not exists ssd varchar(40),
+  add column if not exists screen_size varchar(60),
+  add column if not exists generation varchar(60);
+begin;
+create table public.reviews(
+ id uuid primary key default gen_random_uuid(),
+ product_id uuid not null references public.products(id) on delete cascade,
+ author text not null check(length(trim(author)) between 1 and 48),
+ body text not null check(length(trim(body)) between 5 and 1000),
+ stars smallint not null check(stars between 1 and 5),
+ approved boolean not null default false,
+ created_at timestamptz not null default now()
+);
+create index reviews_product on public.reviews(product_id,approved);
+alter table public.reviews enable row level security;
+revoke all on public.reviews from public,anon,authenticated;
+grant select,insert(author,body,stars,product_id) on public.reviews to anon,authenticated;
+grant update(approved),delete on public.reviews to authenticated;
+create policy display_reviews on public.reviews for select using(approved and exists(select from public.products p where p.id=product_id and p.published));
+create policy submit_reviews on public.reviews for insert with check(not approved and exists(select from public.products p where p.id=product_id and p.published));
+create policy manage_reviews on public.reviews for all to authenticated using(public.is_store_admin()) with check(public.is_store_admin());
+commit;
+alter table public.shop_details
+ add column if not exists service_status text not null default 'Call to confirm' check(service_status in ('Open','Closed','Call to confirm')),
+ add column if not exists service_note varchar(240) not null default '',
+ add column if not exists offer_on boolean not null default true,
+ add column if not exists offer_title varchar(55) not null default 'Laptop offers',
+ add column if not exists offer_message varchar(140) not null default 'Ask about today’s deals',
+ add column if not exists offer_color text not null default 'Blue' check(offer_color in ('Blue','Red')),
+ add column if not exists offer_item uuid references public.products(id) on delete set null;
+
+alter table public.products
+ add column if not exists model_code varchar(240),
+ add column if not exists sku varchar(240),
+ add column if not exists graphics varchar(240),
+ add column if not exists operating_system varchar(240),
+ add column if not exists memory_type varchar(240),
+ add column if not exists display_detail varchar(240),
+ add column if not exists refresh_rate varchar(240),
+ add column if not exists battery varchar(240),
+ add column if not exists ports varchar(240),
+ add column if not exists connectivity varchar(240),
+ add column if not exists camera varchar(240),
+ add column if not exists keyboard varchar(240),
+ add column if not exists colour varchar(240),
+ add column if not exists weight varchar(240),
+ add column if not exists charger varchar(240),
+ add column if not exists included varchar(240);
+create unique index if not exists products_sku_unique on public.products(lower(trim(sku))) where nullif(trim(sku),'') is not null;

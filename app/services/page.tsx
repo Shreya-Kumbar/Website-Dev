@@ -1,18 +1,21 @@
+import { shop } from "../data";
+import { Desk } from "../promos";
 import Visit from "../visit";
+import Request from "./request";
 export const metadata = {
-  title: "In-store services | Sitamarhi",
+  title: "Laptop Service & Repair in Sitamarhi | Dev Computer",
+  description:
+    "Check the repair desk status and contact Dev Computer in Sitamarhi for a laptop repair estimate.",
   alternates: { canonical: "/services" },
 };
-export default function Page() {
+export default async function Page() {
+  const s = await shop();
   return (
     <>
-      <section className="wrap pt-16">
-        <h1>In-store services</h1>
-        <p>
-          Compare laptop processors, memory and storage with our team. Ask us
-          about accessory compatibility, warranty coverage and EMI options for
-          your preferred model.
-        </p>
+      <section className="wrap blockspace">
+        <h1>Laptop service &amp; repair</h1>
+        <Desk store={s} />
+        <Request phone={s.phone} />
       </section>
       <Visit />
     </>

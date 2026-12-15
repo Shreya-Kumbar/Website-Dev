@@ -1,4 +1,8 @@
 "use client";
+import {Find,rank} from "./find"
+import { Stock } from "./promos";
+import { Rating, useRows } from "./reviews";
+import { choices, titles, value } from "./laptops";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import {
@@ -6,13 +10,28 @@ import {
   Menu,
   Search,
   X,
-  ArrowUpRight,
+  SlidersHorizontal,
   ChevronRight,
 } from "lucide-react";
 import { art, price } from "./data";
 export function Header({ s }: any) {
   const [open, set] = useState(false),
     path = usePathname();
+  useEffect(() => {
+    if (!open) return;
+    function close(e: KeyboardEvent) {
+      if (e.key === "Escape") set(false);
+    }
+    function outside(e: PointerEvent) {
+      if (!(e.target as Element).closest("header")) set(false);
+    }
+    document.addEventListener("keydown", close);
+    document.addEventListener("pointerdown", outside);
+    return () => {
+      document.removeEventListener("keydown", close);
+      document.removeEventListener("pointerdown", outside);
+    };
+  }, [open]);
   return (
     <header className="wrap">
       <a href="/" className="logo">
@@ -25,11 +44,23 @@ export function Header({ s }: any) {
         </svg>
         {s.name}
       </a>
-      <nav className={open ? "show" : ""}>
-        {["Home", "Products", "Services", "About Us", "Contact"].map((t, i) => {
-          const u = ["/", "/products/", "/services/", "/about/", "/contact/"][
-            i
-          ];
+      <nav id="shop-nav" className={open ? "show" : ""}>
+        {[
+          "Home",
+          "Products",
+          "Offers",
+          "Laptop Repairs",
+          "About Us",
+          "Contact",
+        ].map((t, i) => {
+          const u = [
+            "/",
+            "/products/",
+            "/offers/",
+            "/services/",
+            "/about/",
+            "/contact/",
+          ][i];
           return (
             <a
               key={u}
@@ -46,7 +77,13 @@ export function Header({ s }: any) {
       <a className="btn" href={"tel:" + s.phone}>
         <Phone size={17} /> Call Now
       </a>
-      <button aria-label="Menu" className="menu" onClick={() => set(!open)}>
+      <button
+        aria-controls="shop-nav"
+        aria-expanded={open}
+        aria-label={open ? "Close menu" : "Open menu"}
+        className="menu"
+        onClick={() => set(!open)}
+      >
         {open ? <X /> : <Menu />}
       </button>
     </header>
@@ -65,8 +102,25 @@ export function Cards({ list }: any) {
                 ? "In stock"
                 : "Out of stock"}
           </small>
+          {p.example && (
+            <div>
+              <Stock p={p} />
+            </div>
+          )}
           <h3>{p.name}</h3>
+          <div className="text-sm text-slate-600 mb-3">
+            {[
+              p.processor,
+              p.generation,
+              p.ram && p.ram + " RAM",
+              p.ssd && p.ssd + " SSD",
+              p.screen_size,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </div>
           <div className="flex justify-between">
+            {p.example && p.price ? "Example · " : ""}
             {price(p)} <ChevronRight />
           </div>
         </a>
@@ -74,79 +128,433 @@ export function Cards({ list }: any) {
     </div>
   );
 }
-export function Catalog({ list }: any) {
-  const [f, set] = useState<any>({});
-  useEffect(
-    () =>
-      set({
-        category: new URLSearchParams(location.search).get("category") || "",
-      }),
-    [],
-  );
-  const result = list.filter((p: any) =>
-    Object.keys(f).every(
-      (k) =>
-        !f[k] ||
-        (k === "search"
-          ? [p.name, p.brand, p.category, p.specifications]
-              .join(" ")
-              .toLowerCase()
-              .includes(f[k].toLowerCase())
-          : k === "budget"
-            ? p.price != null && p.price <= +f[k]
-            : p[k] === f[k]),
-    ),
+function Group({
+  k,
+  items,
+  selected,
+  toggle,
+}: {
+  k: string;
+  items: string[];
+  selected: string[];
+  toggle: (v: string) => void;
+}) {
+  const [term, T] = useState("");
+  const matches = items.filter((x) =>
+    x.toLowerCase().includes(term.toLowerCase()),
   );
   return (
-    <>
-      <div className="filters">
+    <details className="facet" open={k === "processor" || selected.length > 0}>
+      <summary>
+        {titles[k]} {selected.length > 0 && "(" + selected.length + ")"}
+      </summary>
+      {k === "processor" && (
         <input
-          placeholder="Search products"
-          aria-label="Search products"
-          value={f.search || ""}
-          onChange={(e) => set({ ...f, search: e.target.value })}
+          className="w-full my-2"
+          type="search"
+          placeholder="Search processor"
+          aria-label="Search processor"
+          value={term}
+          onChange={(e) => T(e.target.value)}
         />
-        {["category", "brand", "processor", "ram", "storage"].map((k) => (
-          <select
-            key={k}
-            aria-label={k}
-            value={f[k] || ""}
-            onChange={(e) => set({ ...f, [k]: e.target.value })}
-          >
-            <option value="">
-              {k === "ram" ? "RAM" : k[0].toUpperCase() + k.slice(1)}
-            </option>
-            {Array.from(
-              new Set<string>(
-                list
-                  .map((p: any) => p[k])
-                  .filter(Boolean)
-                  .concat(k === "category" && f.category ? [f.category] : []),
-              ),
-            ).map((v) => (
-              <option key={v}>{v}</option>
-            ))}
-          </select>
-        ))}
-        <input
-          aria-label="Maximum price"
-          type="number"
-          min="0"
-          placeholder="Max ₹"
-          value={f.budget || ""}
-          onChange={(e) => set({ ...f, budget: e.target.value })}
-        />
-        <button onClick={() => set({})}>Reset</button>
-      </div>
-      {result.length ? (
-        <Cards list={result} />
-      ) : (
-        <p>
-          No matching products. Reset filters or contact the store for
-          availability.
-        </p>
       )}
-    </>
+      {matches.map((x) => (
+        <label key={x}>
+          <input
+            type="checkbox"
+            checked={selected.includes(x)}
+            onChange={() => toggle(x)}
+          />
+          {x}
+        </label>
+      ))}
+      {!matches.length && <small>No matching options</small>}
+    </details>
+  );
+}
+function Rows({ list }: any) {
+ const [limit,more]=useState(20)
+  const { rows } = useRows();
+  return (
+    <div className="listing">
+      {list.slice(0,limit).map((p: any) => (
+        <a className="product-row" key={p.id} href={"/products/" + p.id + "/"}>
+          <img alt={p.name} src={p.images?.[0] || art(p.category)} />
+          <div>
+            <small>
+              {p.example ? "Example · " + p.category : p.brand || p.category}
+            </small>
+            {p.example && (
+              <div>
+                <Stock p={p} />
+              </div>
+            )}
+            <h3>{p.name}</h3>
+            <Rating rows={rows.filter((r) => r.product_id === p.id)} />
+            <ul>
+              {[
+                p.processor,
+                p.ram && p.ram + " RAM",
+                p.ssd && p.ssd + " SSD",
+                p.storage,
+                p.screen_size,
+                p.specifications,
+                p.warranty || "Ask about warranty",
+              ]
+                .filter(Boolean)
+                .map((x, i) => (
+                  <li key={i}>{x}</li>
+                ))}
+            </ul>
+          </div>
+          <div className="offer">
+            <b>{price(p)}</b>
+            <small>
+              {p.example
+                ? p.price
+                  ? "Reference price only"
+                  : "Check availability"
+                : p.stock
+                  ? "In stock"
+                  : "Out of stock"}
+            </small>
+            {p.discount > 0 && <strong>{p.discount}% off</strong>}
+            <span>View details →</span>
+          </div>
+        </a>
+      ))}
+    {limit<list.length&&<button className="btn mx-auto my-5" onClick={()=>more(limit+20)}>Show more products ({list.length-limit} remaining)</button>}</div>
+  );
+}
+function PriceBar({ list, min, max, L, H }: any) {
+  const prices = list
+    .filter((x: any) => x.price != null)
+    .map((x: any) => Number(x.price));
+  const cap = Math.max(
+    10000,
+    Math.ceil(Math.max(0, ...prices) / 10000) * 10000,
+  );
+  const low = Math.min(cap, Math.max(0, +min)),
+    high = max === "" ? cap : Math.min(cap, Math.max(0, +max));
+  const bins = Array(12).fill(0);
+  prices.forEach(
+    (n: number) => bins[Math.min(11, Math.floor((n / cap) * 12))]++,
+  );
+  return (
+    <div className="pricebar">
+      <div className="bins" aria-hidden>
+        {bins.map((n, i) => (
+          <i key={i} style={{ height: 3 + (25 * n) / Math.max(1, ...bins) }} />
+        ))}
+      </div>
+      <div className="track">
+        <div
+          style={{
+            left: (low / cap) * 100 + "%",
+            right: 100 - (high / cap) * 100 + "%",
+          }}
+        />
+        {["Minimum", "Maximum"].map((label, i) => (
+          <input
+            key={label}
+            aria-label={label + " price slider"}
+            type="range"
+            min="0"
+            max={cap}
+            value={i ? high : low}
+            onChange={(e) => {
+              const n = +e.target.value;
+              if (i) H(n === cap ? "" : String(Math.max(n, low)));
+              else L(n === 0 ? "" : String(Math.min(n, high)));
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+export function Catalog({
+  phone = "+919835041809",
+  list,
+  categories = [],
+}: {
+  list: any[];
+  categories?: string[];
+  phone?: string;
+}) {
+  const [expanded, expand] = useState(false);
+  const [brandQuery,setBrandQuery]=useState("")
+  const [category, C] = useState(""),
+    [brands, B] = useState<string[]>([]),
+    [min, L] = useState(""),
+    [max, H] = useState(""),
+    [search, Q] = useState(""),
+    [order, O] = useState(""),
+    [spec, S] = useState<Record<string, string[]>>({});
+  const count =
+    brands.length + Number(!!(min || max)) + Object.values(spec).flat().length;
+  function reset() {
+    setBrandQuery("");B([]);
+    L("");
+    H("");
+    Q("");
+    O("");
+    S({});
+  }
+  useEffect(() => {
+    function sync() {
+      C(new URLSearchParams(window.location.search).get("category") || "");
+      reset();
+      Q(new URLSearchParams(window.location.search).get("q") || "");
+    }
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+  const all = Array.from(
+    new Set(
+      [...categories, ...list.map((p) => p.category), category].filter(Boolean),
+    ),
+  );
+  const scope = list.filter((p) => !category || p.category === category);
+  const laptop = !category || category.toLowerCase() === "laptops";
+  const options = (k: string) =>
+    Array.from(
+      new Set<string>([
+        ...(laptop ? choices[k] || [] : []),
+        ...scope.map((p) => value(p, k)).filter(Boolean),
+      ]),
+    );
+  const request = [
+    category || "computers",
+    brands.join(" / "),
+    ...Object.entries(spec)
+      .filter(([, a]) => a.length)
+      .map(([k, a]) => titles[k] + " " + a.join(" / ")),
+    min && "from ₹" + min,
+    max && "up to ₹" + max,
+    search,
+  ]
+    .filter(Boolean)
+    .join(", ");
+  const names = options("brand");
+  const invalid = +min < 0 || +max < 0 || (max !== "" && +min > +max);
+  const priced = scope.some((p) => p.price != null);
+  const result = scope.filter(
+    (p) =>
+      (!brands.length || brands.includes(value(p, "brand"))) &&
+      ((!min && !max) ||
+        (p.price != null && p.price >= +min && (!max || p.price <= +max))) &&
+      Object.entries(spec).every(
+        ([k, v]) => !v.length || v.includes(value(p, k)),
+      ) &&
+      rank(p,search)>0,
+  );
+  if(search.trim()&&!order)result.sort((a,b)=>rank(b,search)-rank(a,search))
+  if (order)
+    result.sort((a, b) =>
+      a.price == null
+        ? Number(b.price != null)
+        : b.price == null
+          ? -1
+          : (a.price - b.price) * (order === "asc" ? 1 : -1),
+    );
+  return (
+    <div className="catalog">
+      <div className="flex flex-wrap gap-2 my-6">
+        {["", ...all].map((c) => (
+          <button
+            key={c}
+            aria-pressed={category === c}
+            className={
+              "rounded-full px-4 py-2 text-sm font-semibold " +
+              (category === c
+                ? "bg-blue-600 text-white"
+                : "bg-slate-100 hover:bg-blue-100")
+            }
+            onClick={() => {
+              const url = new URL(window.location.href);
+              if (c) url.searchParams.set("category", c);
+              else url.searchParams.delete("category");
+              window.history.pushState(null, "", url);
+              C(c);
+              reset();
+            }}
+          >
+            {c || "All categories"}
+          </button>
+        ))}
+      </div>
+      <button
+        id="filter-switch"
+        aria-expanded={expanded}
+        aria-controls="shop-filters"
+        onClick={() => expand(!expanded)}
+      >
+        <SlidersHorizontal size={18} />
+        {expanded ? "Hide filters" : "Filters"}
+        {count > 0 ? " (" + count + ")" : ""}
+        <ChevronRight size={18} />
+      </button>
+      <div className="shop-grid grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)] items-start">
+        <aside
+          id="shop-filters"
+          data-expanded={expanded}
+          className="rounded-2xl border border-slate-200 p-5 space-y-5"
+        >
+          <div className="flex justify-between items-center">
+            <strong className="text-lg">Filters</strong>
+            <button className="text-blue-600 text-sm" onClick={reset}>
+              Clear filters
+            </button>
+          </div>
+          <fieldset className="space-y-2 brand-options">
+            <legend className="font-bold mb-2">Brand</legend><input aria-label="Search brand" className="w-full" placeholder="Search brand" value={brandQuery} onChange={e=>setBrandQuery(e.target.value)}/>
+            {names.length ? (
+              names.filter(n=>n.toLowerCase().includes(brandQuery.toLowerCase())).map((n) => (
+                <label
+                  key={n}
+                  className="flex items-center gap-2 cursor-pointer"
+                >
+                  <input
+                    type="checkbox"
+                    className="w-4 h-4 accent-blue-600"
+                    checked={brands.includes(n)}
+                    onChange={(e) =>
+                      B(
+                        e.target.checked
+                          ? [...brands, n]
+                          : brands.filter((v) => v !== n),
+                      )
+                    }
+                  />
+                  {n}
+                  <span className="ml-auto text-slate-500 text-sm">
+                    {scope.filter((p) => value(p, "brand") === n).length}
+                  </span>
+                </label>
+              ))
+            ) : (
+              <span className="text-sm text-slate-500">
+                No brands listed yet.
+              </span>
+            )}
+          </fieldset>
+          <div className="border-t pt-4">
+            <strong>Price range (₹)</strong>
+            <PriceBar list={scope} min={min} max={max} L={L} H={H} />
+            <div className="grid grid-cols-2 gap-2 mt-2 text-sm">
+              {["Min", "Max"].map((v, i) => (
+                <label key={v}>
+                  {v}
+                  <input
+                    type="number"
+                    min="0"
+                    step="any"
+                    style={{ width: "100%" }}
+                    placeholder={i ? "Any" : "0"}
+                    value={i ? max : min}
+                    onChange={(e) => (i ? H : L)(e.target.value)}
+                  />
+                </label>
+              ))}
+            </div>
+            <div className="text-xs mt-2 text-slate-500">
+              {!priced
+                ? "Contact the shop for prices in this category."
+                : scope.some((p) => p.price == null)
+                  ? "Setting a range hides items without a listed price."
+                  : ""}
+            </div>
+          </div>
+          {[
+            "processor",
+            "ram",
+            "ssd",
+            "screen_size",
+            "generation",
+            "storage",
+          ].map(
+            (k) =>
+              options(k).length > 0 && (
+                <Group
+                  key={category + k}
+                  k={k}
+                  items={options(k)}
+                  selected={spec[k] || []}
+                  toggle={(x) => {
+                    const prev = spec[k] || [];
+                    S({
+                      ...spec,
+                      [k]: prev.includes(x)
+                        ? prev.filter((v) => v !== x)
+                        : [...prev, x],
+                    });
+                  }}
+                />
+              ),
+          )}
+          <button
+            className="finish-filters btn"
+            disabled={invalid}
+            onClick={() => {
+              expand(false);
+              document.getElementById("filter-switch")?.focus();
+            }}
+          >
+            {invalid
+              ? "Check price range"
+              : "Show products (" + result.length + ")"}
+          </button>
+        </aside>
+        <div className="min-w-0">
+          <div className="search-row flex flex-wrap gap-3">
+            <Find items={result} query={search} change={Q}/>
+            <select
+              aria-label="Sort by price"
+              value={order}
+              onChange={(e) => O(e.target.value)}
+            >
+              <option value="">Sort by price</option>
+              <option value="asc">Low to high</option>
+              <option value="desc">High to low</option>
+            </select>
+          </div>
+          <div role="status" className="my-4 text-sm text-slate-600">
+            {invalid
+              ? "Enter a non-negative minimum that does not exceed the maximum."
+              : result.length + " product" + (result.length === 1 ? "" : "s")}
+          </div>
+          {!invalid &&
+            (result.length ? (
+              <Rows list={result} />
+            ) : (
+              <div className="p-6 bg-slate-50 rounded-xl">
+                <strong>No matching products listed.</strong>
+                <p className="text-sm break-words">{request}</p>
+                <a
+                  className="btn mb-4 w-fit"
+                  href={
+                    "https://wa.me/" +
+                    phone.replace(/\D/g, "") +
+                    "?text=" +
+                    encodeURIComponent(
+                      "Hello, could you confirm price and availability for " +
+                        request +
+                        "?",
+                    )
+                  }
+                >
+                  Ask on WhatsApp
+                </a>
+                <button className="text-blue-600" onClick={reset}>
+                  Clear filters
+                </button>
+              </div>
+            ))}
+        </div>
+      </div>
+    </div>
   );
 }
 export function Gallery({ p }: any) {
@@ -158,11 +566,12 @@ export function Gallery({ p }: any) {
         alt={p.name}
         src={p.images?.[i] || art(p.category)}
       />
-      {p.images?.map((url: string, j: number) => (
-        <button key={url} onClick={() => set(j)}>
-          <img width="85" src={url} alt={"View " + (j + 1)} />
-        </button>
-      ))}
+      {p.images?.length > 1 &&
+        p.images.map((url: string, j: number) => (
+          <button key={url} onClick={() => set(j)}>
+            <img width="85" src={url} alt={"View " + (j + 1)} />
+          </button>
+        ))}
     </div>
   );
 }

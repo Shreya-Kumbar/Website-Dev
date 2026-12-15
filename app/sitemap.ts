@@ -8,6 +8,7 @@ export default async function sitemap() {
     "/contact",
     "/about",
     "/services",
+    "/offers",
     ...(await read("products"))
       .filter((p) => !p.example)
       .map((p) => "/products/" + p.id),

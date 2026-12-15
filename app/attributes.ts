@@ -1,0 +1,18 @@
+export const attributes: Record<string, string> = {
+  model_code: "Manufacturer model number",
+  sku: "Shop SKU",
+  graphics: "Graphics",
+  operating_system: "Operating system",
+  memory_type: "RAM type",
+  display_detail: "Display and resolution",
+  refresh_rate: "Refresh rate",
+  battery: "Battery",
+  ports: "Ports",
+  connectivity: "Wi-Fi and Bluetooth",
+  camera: "Camera",
+  keyboard: "Keyboard",
+  colour: "Colour",
+  weight: "Weight",
+  charger: "Charger",
+  included: "In the box",
+};

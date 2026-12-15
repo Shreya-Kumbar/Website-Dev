@@ -1,0 +1,2421 @@
+[
+  {
+    "id": "hp-15-series",
+    "brand": "HP",
+    "name": "HP 15",
+    "specifications": "Student and office laptop. Intel Core i3/i5/i7 or AMD Ryzen processors, 15.6-inch display.",
+    "screen_size": "15–15.9 inches",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "hp-15s",
+    "brand": "HP",
+    "name": "HP 15s",
+    "specifications": "Student and office laptop. Intel Core i3/i5/i7 or AMD Ryzen processors, 15.6-inch display.",
+    "screen_size": "15–15.9 inches",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "hp-omnibook-5",
+    "brand": "HP",
+    "name": "HP OmniBook 5",
+    "specifications": "Modern productivity laptop with thin and light design and AI-capable processor options.",
+    "images": [
+      "/laptops/8.webp"
+    ]
+  },
+  {
+    "id": "hp-victus-15",
+    "brand": "HP",
+    "name": "HP Victus 15",
+    "specifications": "Example: Ryzen 7 7445HS, 16GB RAM, 512GB SSD, RTX 4050 6GB, 144Hz display.",
+    "processor": "AMD Ryzen 7 7445HS",
+    "ram": "16 GB",
+    "ssd": "512 GB",
+    "graphics": "RTX 4050 6 GB",
+    "refresh_rate": "144 Hz",
+    "images": [
+      "/laptops/20.webp"
+    ]
+  },
+  {
+    "id": "hp-omen-16",
+    "brand": "HP",
+    "name": "HP OMEN 16",
+    "specifications": "High-performance gaming, video editing and graphics-intensive applications.",
+    "images": [
+      "/laptops/21.webp"
+    ]
+  },
+  {
+    "id": "lenovo-ideapad-slim-3",
+    "brand": "Lenovo",
+    "name": "Lenovo IdeaPad Slim 3",
+    "specifications": "Example: Intel Core i5 or Ryzen 5, 16GB RAM, 512GB SSD. Suitable for students and coding.",
+    "processor": "Intel Core i5 or Ryzen 5",
+    "ram": "16 GB",
+    "ssd": "512 GB"
+  },
+  {
+    "id": "lenovo-loq-15",
+    "brand": "Lenovo",
+    "name": "Lenovo LOQ 15",
+    "specifications": "Intel or AMD processors, NVIDIA dedicated graphics options. Gaming and editing.",
+    "images": [
+      "/laptops/22.webp"
+    ]
+  },
+  {
+    "id": "lenovo-legion-pro-5",
+    "brand": "Lenovo",
+    "name": "Lenovo Legion Pro 5",
+    "specifications": "Performance gaming laptop with high-refresh-rate display options.",
+    "images": [
+      "/laptops/23.webp"
+    ]
+  },
+  {
+    "id": "lenovo-thinkpad-e14",
+    "brand": "Lenovo",
+    "name": "Lenovo ThinkPad E14",
+    "specifications": "Business laptop for professional work, programming and office applications.",
+    "images": [
+      "/laptops/4.webp"
+    ]
+  },
+  {
+    "id": "dell-inspiron-15-3530",
+    "brand": "Dell",
+    "name": "Dell Inspiron 15 3530",
+    "specifications": "Intel Core processor options, 15.6-inch display, suitable for everyday tasks.",
+    "screen_size": "15–15.9 inches",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "dell-pro-14-essential",
+    "brand": "Dell",
+    "name": "Dell Pro 14 Essential",
+    "specifications": "Business and office laptop with Intel Core processor and SSD options.",
+    "images": [
+      "/laptops/5.webp"
+    ]
+  },
+  {
+    "id": "dell-g15",
+    "brand": "Dell",
+    "name": "Dell G15",
+    "specifications": "Gaming laptop with dedicated NVIDIA graphics options.",
+    "images": [
+      "/laptops/24.webp"
+    ]
+  },
+  {
+    "id": "dell-alienware",
+    "brand": "Dell",
+    "name": "Dell Alienware",
+    "specifications": "Premium gaming laptops designed for demanding games and heavy workloads.",
+    "images": [
+      "/laptops/25.webp"
+    ]
+  },
+  {
+    "id": "asus-vivobook-go-15-oled",
+    "brand": "ASUS",
+    "name": "ASUS Vivobook Go 15 OLED",
+    "specifications": "Ryzen 5 7520U, 16GB RAM, 512GB SSD, Windows 11.",
+    "processor": "AMD Ryzen 5 7520U",
+    "ram": "16 GB",
+    "ssd": "512 GB",
+    "price": 46990,
+    "display_detail": "15.6-inch OLED",
+    "graphics": "AMD Radeon integrated",
+    "operating_system": "Windows 11 Home",
+    "screen_size": "15–15.9 inches",
+    "images": [
+      "/laptops/9.webp"
+    ]
+  },
+  {
+    "id": "asus-zenbook-s-16-oled",
+    "brand": "ASUS",
+    "name": "ASUS Zenbook S 16 OLED",
+    "specifications": "Ryzen AI 9 HX 370, 32GB RAM, 1TB SSD.",
+    "processor": "AMD Ryzen AI 9 HX 370",
+    "ram": "32 GB",
+    "ssd": "1 TB",
+    "price": 149990,
+    "images": [
+      "/laptops/10.webp"
+    ]
+  },
+  {
+    "id": "asus-tuf-gaming-f15",
+    "brand": "ASUS",
+    "name": "ASUS TUF Gaming F15",
+    "specifications": "Gaming laptop with Intel Core and NVIDIA RTX graphics options.",
+    "images": [
+      "/laptops/26.webp"
+    ]
+  },
+  {
+    "id": "asus-rog-strix-g16",
+    "brand": "ASUS",
+    "name": "ASUS ROG Strix G16",
+    "specifications": "High-performance gaming laptop with dedicated graphics and high-refresh-rate display.",
+    "images": [
+      "/laptops/27.webp"
+    ]
+  },
+  {
+    "id": "acer-aspire-5",
+    "brand": "Acer",
+    "name": "Acer Aspire 5",
+    "specifications": "Example: Core Ultra 5 226V, 16GB RAM, 512GB SSD, 14-inch display.",
+    "processor": "Intel Core Ultra 5 226V",
+    "ram": "16 GB",
+    "ssd": "512 GB",
+    "screen_size": "14–14.9 inches",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "acer-nitro-v15",
+    "brand": "Acer",
+    "name": "Acer Nitro V15",
+    "specifications": "Gaming laptop with Intel or AMD processor options and dedicated graphics.",
+    "images": [
+      "/laptops/20.webp"
+    ]
+  },
+  {
+    "id": "acer-swift-go-14",
+    "brand": "Acer",
+    "name": "Acer Swift Go 14",
+    "specifications": "Lightweight laptop for professionals and college students, with OLED display options.",
+    "images": [
+      "/laptops/11.webp"
+    ]
+  },
+  {
+    "id": "acer-predator-helios-16",
+    "brand": "Acer",
+    "name": "Acer Predator Helios 16",
+    "specifications": "Premium gaming laptop for high-performance gaming and editing.",
+    "images": [
+      "/laptops/21.webp"
+    ]
+  },
+  {
+    "id": "apple-macbook-neo",
+    "brand": "Apple",
+    "name": "Apple MacBook Neo",
+    "specifications": "Apple A18 Pro, 8GB unified memory, 256GB SSD base configuration, 13-inch display, macOS.",
+    "processor": "Apple A18 Pro",
+    "ram": "8 GB",
+    "ssd": "256 GB",
+    "price": 79900,
+    "operating_system": "macOS",
+    "memory_type": "Unified memory",
+    "screen_size": "13–13.9 inches",
+    "images": [
+      "/laptops/12.webp"
+    ]
+  },
+  {
+    "id": "apple-macbook-air-m5",
+    "brand": "Apple",
+    "name": "Apple MacBook Air M5",
+    "specifications": "13-inch and 15-inch options, Apple M5 chip, fanless design, suitable for students and developers.",
+    "processor": "Apple M5",
+    "images": [
+      "/laptops/13.webp"
+    ]
+  },
+  {
+    "id": "apple-macbook-pro",
+    "brand": "Apple",
+    "name": "Apple MacBook Pro",
+    "specifications": "14-inch and 16-inch models, M5, M5 Pro or M5 Max chip options, designed for professional editing and development.",
+    "processor": "Apple M5, M5 Pro or M5 Max",
+    "images": [
+      "/laptops/14.webp"
+    ]
+  },
+  {
+    "id": "msi-modern-15",
+    "brand": "MSI",
+    "name": "MSI Modern 15",
+    "specifications": "Student and office laptop with Intel Core processor options.",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "msi-thin-15",
+    "brand": "MSI",
+    "name": "MSI Thin 15",
+    "specifications": "Entry-level gaming laptop with NVIDIA dedicated graphics options.",
+    "images": [
+      "/laptops/22.webp"
+    ]
+  },
+  {
+    "id": "msi-katana-15",
+    "brand": "MSI",
+    "name": "MSI Katana 15",
+    "specifications": "Gaming and video editing laptop with high-refresh-rate display options.",
+    "images": [
+      "/laptops/23.webp"
+    ]
+  },
+  {
+    "id": "msi-titan-18-hx",
+    "brand": "MSI",
+    "name": "MSI Titan 18 HX",
+    "specifications": "Flagship gaming and workstation-class performance.",
+    "images": [
+      "/laptops/24.webp"
+    ]
+  },
+  {
+    "id": "samsung-galaxy-book6",
+    "brand": "Samsung",
+    "name": "Samsung Galaxy Book6",
+    "specifications": "Thin and light productivity laptop.",
+    "images": [
+      "/laptops/8.webp"
+    ]
+  },
+  {
+    "id": "samsung-galaxy-book5-pro",
+    "brand": "Samsung",
+    "name": "Samsung Galaxy Book5 Pro",
+    "specifications": "Premium AMOLED laptop.",
+    "images": [
+      "/laptops/9.webp"
+    ]
+  },
+  {
+    "id": "samsung-galaxy-book4-360",
+    "brand": "Samsung",
+    "name": "Samsung Galaxy Book4 360",
+    "specifications": "Convertible touchscreen laptop.",
+    "images": [
+      "/laptops/28.webp"
+    ]
+  },
+  {
+    "id": "samsung-galaxy-book4-ultra",
+    "brand": "Samsung",
+    "name": "Samsung Galaxy Book4 Ultra",
+    "specifications": "High-performance laptop.",
+    "images": [
+      "/laptops/10.webp"
+    ]
+  },
+  {
+    "id": "microsoft-surface-laptop-8th-edition",
+    "brand": "Microsoft",
+    "name": "Microsoft Surface Laptop 8th Edition",
+    "specifications": "Snapdragon X2 options, 16GB RAM and 512GB SSD configurations.",
+    "processor": "Snapdragon X2 options",
+    "ram": "16 GB",
+    "ssd": "512 GB",
+    "images": [
+      "/laptops/11.webp"
+    ]
+  },
+  {
+    "id": "microsoft-surface-pro",
+    "brand": "Microsoft",
+    "name": "Microsoft Surface Pro",
+    "specifications": "Detachable 2-in-1 touchscreen computer.",
+    "images": [
+      "/laptops/30.webp"
+    ]
+  },
+  {
+    "id": "microsoft-surface-laptop-go-3",
+    "brand": "Microsoft",
+    "name": "Microsoft Surface Laptop Go 3",
+    "specifications": "Compact productivity laptop.",
+    "images": [
+      "/laptops/8.webp"
+    ]
+  },
+  {
+    "id": "microsoft-surface-laptop-studio-2",
+    "brand": "Microsoft",
+    "name": "Microsoft Surface Laptop Studio 2",
+    "specifications": "Flexible display for creative professionals.",
+    "images": [
+      "/laptops/29.webp"
+    ]
+  },
+  {
+    "id": "hp-14",
+    "brand": "HP",
+    "name": "HP 14",
+    "specifications": "Student",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "hp-pavilion-14",
+    "brand": "HP",
+    "name": "HP Pavilion 14",
+    "specifications": "Everyday use",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "hp-pavilion-15",
+    "brand": "HP",
+    "name": "HP Pavilion 15",
+    "specifications": "Everyday use",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "hp-pavilion-plus",
+    "brand": "HP",
+    "name": "HP Pavilion Plus",
+    "specifications": "Productivity",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "hp-pavilion-x360",
+    "brand": "HP",
+    "name": "HP Pavilion x360",
+    "specifications": "Touchscreen",
+    "images": [
+      "/laptops/28.webp"
+    ]
+  },
+  {
+    "id": "hp-envy-x360",
+    "brand": "HP",
+    "name": "HP Envy x360",
+    "specifications": "Premium",
+    "images": [
+      "/laptops/29.webp"
+    ]
+  },
+  {
+    "id": "hp-spectre-x360",
+    "brand": "HP",
+    "name": "HP Spectre x360",
+    "specifications": "Premium",
+    "images": [
+      "/laptops/28.webp"
+    ]
+  },
+  {
+    "id": "hp-omnibook-3",
+    "brand": "HP",
+    "name": "HP OmniBook 3",
+    "specifications": "Productivity",
+    "images": [
+      "/laptops/9.webp"
+    ]
+  },
+  {
+    "id": "hp-omnibook-7",
+    "brand": "HP",
+    "name": "HP OmniBook 7",
+    "specifications": "Productivity",
+    "images": [
+      "/laptops/10.webp"
+    ]
+  },
+  {
+    "id": "hp-omnibook-x",
+    "brand": "HP",
+    "name": "HP OmniBook X",
+    "specifications": "Premium AI laptops",
+    "images": [
+      "/laptops/11.webp"
+    ]
+  },
+  {
+    "id": "hp-omnibook-ultra",
+    "brand": "HP",
+    "name": "HP OmniBook Ultra",
+    "specifications": "Premium AI laptops",
+    "images": [
+      "/laptops/8.webp"
+    ]
+  },
+  {
+    "id": "hp-probook-440",
+    "brand": "HP",
+    "name": "HP ProBook 440",
+    "specifications": "Business",
+    "images": [
+      "/laptops/6.webp"
+    ]
+  },
+  {
+    "id": "hp-probook-450",
+    "brand": "HP",
+    "name": "HP ProBook 450",
+    "specifications": "Business",
+    "images": [
+      "/laptops/7.webp"
+    ]
+  },
+  {
+    "id": "hp-elitebook-840",
+    "brand": "HP",
+    "name": "HP EliteBook 840",
+    "specifications": "Business",
+    "images": [
+      "/laptops/4.webp"
+    ]
+  },
+  {
+    "id": "hp-zbook",
+    "brand": "HP",
+    "name": "HP ZBook",
+    "specifications": "Workstation",
+    "images": [
+      "/laptops/5.webp"
+    ]
+  },
+  {
+    "id": "hp-chromebook",
+    "brand": "HP",
+    "name": "HP Chromebook",
+    "specifications": "Education",
+    "images": [
+      "/laptops/16.webp"
+    ]
+  },
+  {
+    "id": "lenovo-ideapad-1",
+    "brand": "Lenovo",
+    "name": "Lenovo IdeaPad 1",
+    "specifications": "Budget",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "lenovo-ideapad-slim-5",
+    "brand": "Lenovo",
+    "name": "Lenovo IdeaPad Slim 5",
+    "specifications": "Productivity",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "lenovo-ideapad-pro-5",
+    "brand": "Lenovo",
+    "name": "Lenovo IdeaPad Pro 5",
+    "specifications": "Performance",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "lenovo-ideapad-flex-5",
+    "brand": "Lenovo",
+    "name": "Lenovo IdeaPad Flex 5",
+    "specifications": "Convertible",
+    "images": [
+      "/laptops/29.webp"
+    ]
+  },
+  {
+    "id": "lenovo-v14",
+    "brand": "Lenovo",
+    "name": "Lenovo V14",
+    "specifications": "Office",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "lenovo-v15",
+    "brand": "Lenovo",
+    "name": "Lenovo V15",
+    "specifications": "Office",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "lenovo-thinkbook-14",
+    "brand": "Lenovo",
+    "name": "Lenovo ThinkBook 14",
+    "specifications": "Business",
+    "images": [
+      "/laptops/6.webp"
+    ]
+  },
+  {
+    "id": "lenovo-thinkbook-16",
+    "brand": "Lenovo",
+    "name": "Lenovo ThinkBook 16",
+    "specifications": "Business",
+    "images": [
+      "/laptops/7.webp"
+    ]
+  },
+  {
+    "id": "lenovo-thinkpad-e16",
+    "brand": "Lenovo",
+    "name": "Lenovo ThinkPad E16",
+    "specifications": "Business",
+    "images": [
+      "/laptops/4.webp"
+    ]
+  },
+  {
+    "id": "lenovo-thinkpad-t14",
+    "brand": "Lenovo",
+    "name": "Lenovo ThinkPad T14",
+    "specifications": "Business",
+    "images": [
+      "/laptops/5.webp"
+    ]
+  },
+  {
+    "id": "lenovo-thinkpad-t16",
+    "brand": "Lenovo",
+    "name": "Lenovo ThinkPad T16",
+    "specifications": "Business",
+    "images": [
+      "/laptops/6.webp"
+    ]
+  },
+  {
+    "id": "lenovo-thinkpad-x1-carbon",
+    "brand": "Lenovo",
+    "name": "Lenovo ThinkPad X1 Carbon",
+    "specifications": "Premium business",
+    "images": [
+      "/laptops/7.webp"
+    ]
+  },
+  {
+    "id": "lenovo-thinkpad-p14s",
+    "brand": "Lenovo",
+    "name": "Lenovo ThinkPad P14s",
+    "specifications": "Workstation",
+    "images": [
+      "/laptops/4.webp"
+    ]
+  },
+  {
+    "id": "lenovo-thinkpad-p16",
+    "brand": "Lenovo",
+    "name": "Lenovo ThinkPad P16",
+    "specifications": "Workstation",
+    "images": [
+      "/laptops/5.webp"
+    ]
+  },
+  {
+    "id": "lenovo-yoga-slim-6",
+    "brand": "Lenovo",
+    "name": "Lenovo Yoga Slim 6",
+    "specifications": "Premium",
+    "images": [
+      "/laptops/9.webp"
+    ]
+  },
+  {
+    "id": "lenovo-yoga-slim-7",
+    "brand": "Lenovo",
+    "name": "Lenovo Yoga Slim 7",
+    "specifications": "Premium",
+    "images": [
+      "/laptops/10.webp"
+    ]
+  },
+  {
+    "id": "lenovo-yoga-slim-9",
+    "brand": "Lenovo",
+    "name": "Lenovo Yoga Slim 9",
+    "specifications": "Premium",
+    "images": [
+      "/laptops/11.webp"
+    ]
+  },
+  {
+    "id": "lenovo-yoga-7-2-in-1",
+    "brand": "Lenovo",
+    "name": "Lenovo Yoga 7 2-in-1",
+    "specifications": "Touchscreen",
+    "images": [
+      "/laptops/28.webp"
+    ]
+  },
+  {
+    "id": "lenovo-yoga-9-2-in-1",
+    "brand": "Lenovo",
+    "name": "Lenovo Yoga 9 2-in-1",
+    "specifications": "Touchscreen",
+    "images": [
+      "/laptops/29.webp"
+    ]
+  },
+  {
+    "id": "lenovo-loq-16",
+    "brand": "Lenovo",
+    "name": "Lenovo LOQ 16",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/25.webp"
+    ]
+  },
+  {
+    "id": "lenovo-legion-5",
+    "brand": "Lenovo",
+    "name": "Lenovo Legion 5",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/26.webp"
+    ]
+  },
+  {
+    "id": "lenovo-legion-7",
+    "brand": "Lenovo",
+    "name": "Lenovo Legion 7",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/27.webp"
+    ]
+  },
+  {
+    "id": "lenovo-legion-pro-7",
+    "brand": "Lenovo",
+    "name": "Lenovo Legion Pro 7",
+    "specifications": "High-end gaming",
+    "images": [
+      "/laptops/20.webp"
+    ]
+  },
+  {
+    "id": "dell-inspiron-14",
+    "brand": "Dell",
+    "name": "Dell Inspiron 14",
+    "specifications": "Everyday use",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "dell-inspiron-16",
+    "brand": "Dell",
+    "name": "Dell Inspiron 16",
+    "specifications": "Everyday use",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "dell-vostro-14",
+    "brand": "Dell",
+    "name": "Dell Vostro 14",
+    "specifications": "Business",
+    "images": [
+      "/laptops/6.webp"
+    ]
+  },
+  {
+    "id": "dell-vostro-15",
+    "brand": "Dell",
+    "name": "Dell Vostro 15",
+    "specifications": "Business",
+    "images": [
+      "/laptops/7.webp"
+    ]
+  },
+  {
+    "id": "dell-14",
+    "brand": "Dell",
+    "name": "Dell 14",
+    "specifications": "Productivity",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "dell-15",
+    "brand": "Dell",
+    "name": "Dell 15",
+    "specifications": "Productivity",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "dell-16",
+    "brand": "Dell",
+    "name": "Dell 16",
+    "specifications": "Productivity",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "dell-pro-14",
+    "brand": "Dell",
+    "name": "Dell Pro 14",
+    "specifications": "Business",
+    "images": [
+      "/laptops/4.webp"
+    ]
+  },
+  {
+    "id": "dell-pro-16",
+    "brand": "Dell",
+    "name": "Dell Pro 16",
+    "specifications": "Business",
+    "images": [
+      "/laptops/5.webp"
+    ]
+  },
+  {
+    "id": "dell-pro-5",
+    "brand": "Dell",
+    "name": "Dell Pro 5",
+    "specifications": "Business",
+    "images": [
+      "/laptops/6.webp"
+    ]
+  },
+  {
+    "id": "dell-pro-7",
+    "brand": "Dell",
+    "name": "Dell Pro 7",
+    "specifications": "Business",
+    "images": [
+      "/laptops/7.webp"
+    ]
+  },
+  {
+    "id": "dell-pro-premium",
+    "brand": "Dell",
+    "name": "Dell Pro Premium",
+    "specifications": "Premium",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "dell-latitude",
+    "brand": "Dell",
+    "name": "Dell Latitude",
+    "specifications": "Business",
+    "images": [
+      "/laptops/4.webp"
+    ]
+  },
+  {
+    "id": "dell-xps-13",
+    "brand": "Dell",
+    "name": "Dell XPS 13",
+    "specifications": "Premium",
+    "images": [
+      "/laptops/8.webp"
+    ]
+  },
+  {
+    "id": "dell-xps-14",
+    "brand": "Dell",
+    "name": "Dell XPS 14",
+    "specifications": "Premium",
+    "images": [
+      "/laptops/9.webp"
+    ]
+  },
+  {
+    "id": "dell-xps-16",
+    "brand": "Dell",
+    "name": "Dell XPS 16",
+    "specifications": "Premium",
+    "images": [
+      "/laptops/10.webp"
+    ]
+  },
+  {
+    "id": "dell-precision",
+    "brand": "Dell",
+    "name": "Dell Precision",
+    "specifications": "Workstation",
+    "images": [
+      "/laptops/5.webp"
+    ]
+  },
+  {
+    "id": "dell-pro-precision",
+    "brand": "Dell",
+    "name": "Dell Pro Precision",
+    "specifications": "Workstation",
+    "images": [
+      "/laptops/6.webp"
+    ]
+  },
+  {
+    "id": "dell-alienware-aurora",
+    "brand": "Dell",
+    "name": "Dell Alienware Aurora",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/21.webp"
+    ]
+  },
+  {
+    "id": "dell-alienware-area-51",
+    "brand": "Dell",
+    "name": "Dell Alienware Area-51",
+    "specifications": "High-end gaming",
+    "images": [
+      "/laptops/22.webp"
+    ]
+  },
+  {
+    "id": "asus-vivobook-14",
+    "brand": "ASUS",
+    "name": "ASUS Vivobook 14",
+    "specifications": "Student",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "asus-vivobook-15",
+    "brand": "ASUS",
+    "name": "ASUS Vivobook 15",
+    "specifications": "Student",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "asus-vivobook-16",
+    "brand": "ASUS",
+    "name": "ASUS Vivobook 16",
+    "specifications": "Student",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "asus-vivobook-s-14",
+    "brand": "ASUS",
+    "name": "ASUS Vivobook S 14",
+    "specifications": "Productivity",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "asus-vivobook-s-16",
+    "brand": "ASUS",
+    "name": "ASUS Vivobook S 16",
+    "specifications": "Productivity",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "asus-vivobook-pro",
+    "brand": "ASUS",
+    "name": "ASUS Vivobook Pro",
+    "specifications": "Editing",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "asus-vivobook-flip",
+    "brand": "ASUS",
+    "name": "ASUS Vivobook Flip",
+    "specifications": "Touchscreen",
+    "images": [
+      "/laptops/28.webp"
+    ]
+  },
+  {
+    "id": "asus-zenbook-14-oled",
+    "brand": "ASUS",
+    "name": "ASUS Zenbook 14 OLED",
+    "specifications": "Premium",
+    "images": [
+      "/laptops/11.webp"
+    ]
+  },
+  {
+    "id": "asus-zenbook-duo",
+    "brand": "ASUS",
+    "name": "ASUS Zenbook Duo",
+    "specifications": "Dual screen",
+    "images": [
+      "/laptops/8.webp"
+    ]
+  },
+  {
+    "id": "asus-expertbook-b1",
+    "brand": "ASUS",
+    "name": "ASUS ExpertBook B1",
+    "specifications": "Business",
+    "images": [
+      "/laptops/7.webp"
+    ]
+  },
+  {
+    "id": "asus-expertbook-b5",
+    "brand": "ASUS",
+    "name": "ASUS ExpertBook B5",
+    "specifications": "Business",
+    "images": [
+      "/laptops/4.webp"
+    ]
+  },
+  {
+    "id": "asus-expertbook-b9",
+    "brand": "ASUS",
+    "name": "ASUS ExpertBook B9",
+    "specifications": "Business",
+    "images": [
+      "/laptops/5.webp"
+    ]
+  },
+  {
+    "id": "asus-tuf-a15",
+    "brand": "ASUS",
+    "name": "ASUS TUF A15",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/23.webp"
+    ]
+  },
+  {
+    "id": "asus-tuf-a16",
+    "brand": "ASUS",
+    "name": "ASUS TUF A16",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/24.webp"
+    ]
+  },
+  {
+    "id": "asus-tuf-f16",
+    "brand": "ASUS",
+    "name": "ASUS TUF F16",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/25.webp"
+    ]
+  },
+  {
+    "id": "asus-rog-strix-g18",
+    "brand": "ASUS",
+    "name": "ASUS ROG Strix G18",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/26.webp"
+    ]
+  },
+  {
+    "id": "asus-rog-strix-scar",
+    "brand": "ASUS",
+    "name": "ASUS ROG Strix SCAR",
+    "specifications": "High-end gaming",
+    "images": [
+      "/laptops/27.webp"
+    ]
+  },
+  {
+    "id": "asus-rog-zephyrus-g14",
+    "brand": "ASUS",
+    "name": "ASUS ROG Zephyrus G14",
+    "specifications": "Premium gaming",
+    "images": [
+      "/laptops/20.webp"
+    ]
+  },
+  {
+    "id": "asus-rog-zephyrus-g16",
+    "brand": "ASUS",
+    "name": "ASUS ROG Zephyrus G16",
+    "specifications": "Premium gaming",
+    "images": [
+      "/laptops/21.webp"
+    ]
+  },
+  {
+    "id": "asus-rog-flow",
+    "brand": "ASUS",
+    "name": "ASUS ROG Flow",
+    "specifications": "Convertible gaming",
+    "images": [
+      "/laptops/29.webp"
+    ]
+  },
+  {
+    "id": "asus-proart-p16",
+    "brand": "ASUS",
+    "name": "ASUS ProArt P16",
+    "specifications": "Content creation",
+    "images": [
+      "/laptops/9.webp"
+    ]
+  },
+  {
+    "id": "asus-proart-px13",
+    "brand": "ASUS",
+    "name": "ASUS ProArt PX13",
+    "specifications": "Content creation",
+    "images": [
+      "/laptops/10.webp"
+    ]
+  },
+  {
+    "id": "acer-aspire-lite",
+    "brand": "Acer",
+    "name": "Acer Aspire Lite",
+    "specifications": "Budget",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "acer-aspire-3",
+    "brand": "Acer",
+    "name": "Acer Aspire 3",
+    "specifications": "Student",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "acer-aspire-7",
+    "brand": "Acer",
+    "name": "Acer Aspire 7",
+    "specifications": "Performance",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "acer-aspire-go",
+    "brand": "Acer",
+    "name": "Acer Aspire Go",
+    "specifications": "Everyday use",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "acer-extensa-15",
+    "brand": "Acer",
+    "name": "Acer Extensa 15",
+    "specifications": "Office",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "acer-swift-neo",
+    "brand": "Acer",
+    "name": "Acer Swift Neo",
+    "specifications": "Productivity",
+    "images": [
+      "/laptops/11.webp"
+    ]
+  },
+  {
+    "id": "acer-swift-edge",
+    "brand": "Acer",
+    "name": "Acer Swift Edge",
+    "specifications": "Premium",
+    "images": [
+      "/laptops/8.webp"
+    ]
+  },
+  {
+    "id": "acer-swift-x",
+    "brand": "Acer",
+    "name": "Acer Swift X",
+    "specifications": "Editing",
+    "images": [
+      "/laptops/9.webp"
+    ]
+  },
+  {
+    "id": "acer-travelmate",
+    "brand": "Acer",
+    "name": "Acer TravelMate",
+    "specifications": "Business",
+    "images": [
+      "/laptops/6.webp"
+    ]
+  },
+  {
+    "id": "acer-spin",
+    "brand": "Acer",
+    "name": "Acer Spin",
+    "specifications": "Convertible",
+    "images": [
+      "/laptops/28.webp"
+    ]
+  },
+  {
+    "id": "acer-nitro-5",
+    "brand": "Acer",
+    "name": "Acer Nitro 5",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/22.webp"
+    ]
+  },
+  {
+    "id": "acer-nitro-16",
+    "brand": "Acer",
+    "name": "Acer Nitro 16",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/23.webp"
+    ]
+  },
+  {
+    "id": "acer-nitro-17",
+    "brand": "Acer",
+    "name": "Acer Nitro 17",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/24.webp"
+    ]
+  },
+  {
+    "id": "acer-predator-helios-neo",
+    "brand": "Acer",
+    "name": "Acer Predator Helios Neo",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/25.webp"
+    ]
+  },
+  {
+    "id": "acer-predator-triton",
+    "brand": "Acer",
+    "name": "Acer Predator Triton",
+    "specifications": "Premium gaming",
+    "images": [
+      "/laptops/26.webp"
+    ]
+  },
+  {
+    "id": "acer-chromebook",
+    "brand": "Acer",
+    "name": "Acer Chromebook",
+    "specifications": "Education",
+    "images": [
+      "/laptops/17.webp"
+    ]
+  },
+  {
+    "id": "apple-macbook-air-m1",
+    "brand": "Apple",
+    "name": "Apple MacBook Air M1",
+    "specifications": "Apple M1",
+    "processor": "Apple M1",
+    "images": [
+      "/laptops/14.webp"
+    ]
+  },
+  {
+    "id": "apple-macbook-air-m2",
+    "brand": "Apple",
+    "name": "Apple MacBook Air M2",
+    "specifications": "Apple M2",
+    "processor": "Apple M2",
+    "images": [
+      "/laptops/12.webp"
+    ]
+  },
+  {
+    "id": "apple-macbook-air-m3",
+    "brand": "Apple",
+    "name": "Apple MacBook Air M3",
+    "specifications": "Apple M3",
+    "processor": "Apple M3",
+    "images": [
+      "/laptops/13.webp"
+    ]
+  },
+  {
+    "id": "apple-macbook-air-m4",
+    "brand": "Apple",
+    "name": "Apple MacBook Air M4",
+    "specifications": "Apple M4",
+    "processor": "Apple M4",
+    "images": [
+      "/laptops/14.webp"
+    ]
+  },
+  {
+    "id": "apple-macbook-pro-m2",
+    "brand": "Apple",
+    "name": "Apple MacBook Pro M2",
+    "specifications": "Apple M2 series",
+    "processor": "Apple M2 series",
+    "images": [
+      "/laptops/15.webp"
+    ]
+  },
+  {
+    "id": "apple-macbook-pro-m3",
+    "brand": "Apple",
+    "name": "Apple MacBook Pro M3",
+    "specifications": "Apple M3 series",
+    "processor": "Apple M3 series",
+    "images": [
+      "/laptops/14.webp"
+    ]
+  },
+  {
+    "id": "apple-macbook-pro-m4",
+    "brand": "Apple",
+    "name": "Apple MacBook Pro M4",
+    "specifications": "Apple M4 series",
+    "processor": "Apple M4 series",
+    "images": [
+      "/laptops/15.webp"
+    ]
+  },
+  {
+    "id": "msi-modern-14",
+    "brand": "MSI",
+    "name": "MSI Modern 14",
+    "specifications": "Student",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "msi-prestige-14",
+    "brand": "MSI",
+    "name": "MSI Prestige 14",
+    "specifications": "Business",
+    "images": [
+      "/laptops/7.webp"
+    ]
+  },
+  {
+    "id": "msi-prestige-16",
+    "brand": "MSI",
+    "name": "MSI Prestige 16",
+    "specifications": "Business",
+    "images": [
+      "/laptops/4.webp"
+    ]
+  },
+  {
+    "id": "msi-summit",
+    "brand": "MSI",
+    "name": "MSI Summit",
+    "specifications": "Premium",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "msi-venture",
+    "brand": "MSI",
+    "name": "MSI Venture",
+    "specifications": "Productivity",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "msi-venturepro",
+    "brand": "MSI",
+    "name": "MSI VenturePro",
+    "specifications": "Productivity",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "msi-cyborg-14",
+    "brand": "MSI",
+    "name": "MSI Cyborg 14",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/27.webp"
+    ]
+  },
+  {
+    "id": "msi-cyborg-15",
+    "brand": "MSI",
+    "name": "MSI Cyborg 15",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/20.webp"
+    ]
+  },
+  {
+    "id": "msi-sword-16",
+    "brand": "MSI",
+    "name": "MSI Sword 16",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/21.webp"
+    ]
+  },
+  {
+    "id": "msi-sword-17",
+    "brand": "MSI",
+    "name": "MSI Sword 17",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/22.webp"
+    ]
+  },
+  {
+    "id": "msi-bravo-15",
+    "brand": "MSI",
+    "name": "MSI Bravo 15",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/23.webp"
+    ]
+  },
+  {
+    "id": "msi-crosshair-15",
+    "brand": "MSI",
+    "name": "MSI Crosshair 15",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/24.webp"
+    ]
+  },
+  {
+    "id": "msi-crosshair-16",
+    "brand": "MSI",
+    "name": "MSI Crosshair 16",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/25.webp"
+    ]
+  },
+  {
+    "id": "msi-pulse-15",
+    "brand": "MSI",
+    "name": "MSI Pulse 15",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/26.webp"
+    ]
+  },
+  {
+    "id": "msi-pulse-16",
+    "brand": "MSI",
+    "name": "MSI Pulse 16",
+    "specifications": "Gaming",
+    "images": [
+      "/laptops/27.webp"
+    ]
+  },
+  {
+    "id": "msi-vector-16",
+    "brand": "MSI",
+    "name": "MSI Vector 16",
+    "specifications": "Performance",
+    "images": [
+      "/laptops/20.webp"
+    ]
+  },
+  {
+    "id": "msi-vector-17",
+    "brand": "MSI",
+    "name": "MSI Vector 17",
+    "specifications": "Performance",
+    "images": [
+      "/laptops/21.webp"
+    ]
+  },
+  {
+    "id": "msi-stealth-14",
+    "brand": "MSI",
+    "name": "MSI Stealth 14",
+    "specifications": "Premium gaming",
+    "images": [
+      "/laptops/22.webp"
+    ]
+  },
+  {
+    "id": "msi-stealth-16",
+    "brand": "MSI",
+    "name": "MSI Stealth 16",
+    "specifications": "Premium gaming",
+    "images": [
+      "/laptops/23.webp"
+    ]
+  },
+  {
+    "id": "msi-raider-16",
+    "brand": "MSI",
+    "name": "MSI Raider 16",
+    "specifications": "High-end gaming",
+    "images": [
+      "/laptops/24.webp"
+    ]
+  },
+  {
+    "id": "msi-raider-18",
+    "brand": "MSI",
+    "name": "MSI Raider 18",
+    "specifications": "High-end gaming",
+    "images": [
+      "/laptops/25.webp"
+    ]
+  },
+  {
+    "id": "msi-creator",
+    "brand": "MSI",
+    "name": "MSI Creator",
+    "specifications": "Editing and design",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "msi-creatorpro",
+    "brand": "MSI",
+    "name": "MSI CreatorPro",
+    "specifications": "Editing and design",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "fujitsu-lifebook-u",
+    "brand": "Fujitsu",
+    "name": "Fujitsu LifeBook U",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/5.webp"
+    ]
+  },
+  {
+    "id": "fujitsu-lifebook-a",
+    "brand": "Fujitsu",
+    "name": "Fujitsu LifeBook A",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/6.webp"
+    ]
+  },
+  {
+    "id": "fujitsu-lifebook-e",
+    "brand": "Fujitsu",
+    "name": "Fujitsu LifeBook E",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/7.webp"
+    ]
+  },
+  {
+    "id": "huawei-matebook-d14",
+    "brand": "Huawei",
+    "name": "Huawei MateBook D14",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "huawei-matebook-d15",
+    "brand": "Huawei",
+    "name": "Huawei MateBook D15",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "huawei-matebook-x-pro",
+    "brand": "Huawei",
+    "name": "Huawei MateBook X Pro",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "vaio-e15",
+    "brand": "VAIO",
+    "name": "VAIO E15",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "vaio-se14",
+    "brand": "VAIO",
+    "name": "VAIO SE14",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "vaio-sx14",
+    "brand": "VAIO",
+    "name": "VAIO SX14",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "vaio-z",
+    "brand": "VAIO",
+    "name": "VAIO Z",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "dynabook-portege",
+    "brand": "Dynabook",
+    "name": "Dynabook Portégé",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "dynabook-tecra",
+    "brand": "Dynabook",
+    "name": "Dynabook Tecra",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "dynabook-satellite-pro",
+    "brand": "Dynabook",
+    "name": "Dynabook Satellite Pro",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "toshiba-satellite",
+    "brand": "Toshiba",
+    "name": "Toshiba Satellite",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "toshiba-tecra",
+    "brand": "Toshiba",
+    "name": "Toshiba Tecra",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "panasonic-toughbook",
+    "brand": "Panasonic",
+    "name": "Panasonic Toughbook",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/4.webp"
+    ]
+  },
+  {
+    "id": "zebronics-pro-series-y",
+    "brand": "Zebronics",
+    "name": "Zebronics Pro Series Y",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "zebronics-series-z",
+    "brand": "Zebronics",
+    "name": "Zebronics Series Z",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "thomson-neo",
+    "brand": "Thomson",
+    "name": "Thomson Neo",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "thomson-neo-z3",
+    "brand": "Thomson",
+    "name": "Thomson Neo Z3",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "wings-nuvobook-s1",
+    "brand": "Wings",
+    "name": "Wings Nuvobook S1",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "wings-nuvobook-s2",
+    "brand": "Wings",
+    "name": "Wings Nuvobook S2",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "wings-nuvobook-v1",
+    "brand": "Wings",
+    "name": "Wings Nuvobook V1",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "wings-nuvobook-pro",
+    "brand": "Wings",
+    "name": "Wings Nuvobook Pro",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "nokia-purebook-x14",
+    "brand": "Nokia",
+    "name": "Nokia PureBook X14",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "nokia-purebook-s14",
+    "brand": "Nokia",
+    "name": "Nokia PureBook S14",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "ultimus-pro",
+    "brand": "Ultimus",
+    "name": "Ultimus Pro",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "ultimus-elite",
+    "brand": "Ultimus",
+    "name": "Ultimus Elite",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "coconics-enabler",
+    "brand": "Coconics",
+    "name": "Coconics Enabler",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "coconics-enabler-pro",
+    "brand": "Coconics",
+    "name": "Coconics Enabler Pro",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "smartron-t-book",
+    "brand": "Smartron",
+    "name": "Smartron t.book",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "iball-compbook",
+    "brand": "iBall",
+    "name": "iBall CompBook",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/18.webp"
+    ]
+  },
+  {
+    "id": "micromax-canvas-lapbook",
+    "brand": "Micromax",
+    "name": "Micromax Canvas Lapbook",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/19.webp"
+    ]
+  },
+  {
+    "id": "hcl-me-laptop",
+    "brand": "HCL",
+    "name": "HCL ME Laptop",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "sony-vaio-e",
+    "brand": "Sony",
+    "name": "Sony VAIO E",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "sony-vaio-s",
+    "brand": "Sony",
+    "name": "Sony VAIO S",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "sony-vaio-z",
+    "brand": "Sony",
+    "name": "Sony VAIO Z",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "wipro-e-go",
+    "brand": "Wipro",
+    "name": "Wipro e.go",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "nexstgo-primus",
+    "brand": "Nexstgo",
+    "name": "Nexstgo Primus",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "axl-vayubook",
+    "brand": "AXL",
+    "name": "AXL VayuBook",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "compaq-presario",
+    "brand": "Compaq",
+    "name": "Compaq Presario",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "google-pixelbook",
+    "brand": "Google",
+    "name": "Google Pixelbook",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/16.webp"
+    ]
+  },
+  {
+    "id": "google-pixelbook-go",
+    "brand": "Google",
+    "name": "Google Pixelbook Go",
+    "specifications": "Older or limited-distribution series. Confirm availability and Indian warranty.",
+    "images": [
+      "/laptops/17.webp"
+    ]
+  },
+  {
+    "id": "samsung-galaxy-book-go",
+    "brand": "Samsung",
+    "name": "Samsung Galaxy Book Go",
+    "specifications": "Galaxy Book family. Ask about Pro, 360 and Ultra options.",
+    "images": [
+      "/laptops/10.webp"
+    ]
+  },
+  {
+    "id": "samsung-galaxy-book2",
+    "brand": "Samsung",
+    "name": "Samsung Galaxy Book2",
+    "specifications": "Galaxy Book family. Ask about Pro, 360 and Ultra options.",
+    "images": [
+      "/laptops/11.webp"
+    ]
+  },
+  {
+    "id": "samsung-galaxy-book3",
+    "brand": "Samsung",
+    "name": "Samsung Galaxy Book3",
+    "specifications": "Galaxy Book family. Ask about Pro, 360 and Ultra options.",
+    "images": [
+      "/laptops/8.webp"
+    ]
+  },
+  {
+    "id": "samsung-galaxy-book4",
+    "brand": "Samsung",
+    "name": "Samsung Galaxy Book4",
+    "specifications": "Galaxy Book family. Ask about Pro, 360 and Ultra options.",
+    "images": [
+      "/laptops/9.webp"
+    ]
+  },
+  {
+    "id": "samsung-galaxy-book5",
+    "brand": "Samsung",
+    "name": "Samsung Galaxy Book5",
+    "specifications": "Galaxy Book family. Ask about Pro, 360 and Ultra options.",
+    "images": [
+      "/laptops/10.webp"
+    ]
+  },
+  {
+    "id": "lg-gram-14",
+    "brand": "LG",
+    "name": "LG Gram 14",
+    "specifications": "Lightweight premium laptops.",
+    "images": [
+      "/laptops/11.webp"
+    ]
+  },
+  {
+    "id": "lg-gram-15",
+    "brand": "LG",
+    "name": "LG Gram 15",
+    "specifications": "Lightweight premium laptops.",
+    "images": [
+      "/laptops/8.webp"
+    ]
+  },
+  {
+    "id": "lg-gram-16",
+    "brand": "LG",
+    "name": "LG Gram 16",
+    "specifications": "Lightweight premium laptops.",
+    "images": [
+      "/laptops/9.webp"
+    ]
+  },
+  {
+    "id": "lg-gram-17",
+    "brand": "LG",
+    "name": "LG Gram 17",
+    "specifications": "Lightweight premium laptops.",
+    "images": [
+      "/laptops/10.webp"
+    ]
+  },
+  {
+    "id": "lg-gram-pro",
+    "brand": "LG",
+    "name": "LG Gram Pro",
+    "specifications": "Lightweight premium laptops.",
+    "images": [
+      "/laptops/11.webp"
+    ]
+  },
+  {
+    "id": "lg-gram-2-in-1",
+    "brand": "LG",
+    "name": "LG Gram 2-in-1",
+    "specifications": "Lightweight premium laptops.",
+    "images": [
+      "/laptops/29.webp"
+    ]
+  },
+  {
+    "id": "infinix-inbook-x1",
+    "brand": "Infinix",
+    "name": "Infinix INBook X1",
+    "specifications": "Affordable laptops and budget gaming.",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "infinix-inbook-x2",
+    "brand": "Infinix",
+    "name": "Infinix INBook X2",
+    "specifications": "Affordable laptops and budget gaming.",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "infinix-inbook-x3-slim",
+    "brand": "Infinix",
+    "name": "Infinix INBook X3 Slim",
+    "specifications": "Affordable laptops and budget gaming.",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "infinix-inbook-x2-plus",
+    "brand": "Infinix",
+    "name": "Infinix INBook X2 Plus",
+    "specifications": "Affordable laptops and budget gaming.",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "infinix-inbook-y1-plus-neo",
+    "brand": "Infinix",
+    "name": "Infinix INBook Y1 Plus Neo",
+    "specifications": "Affordable laptops and budget gaming.",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "infinix-zero-book",
+    "brand": "Infinix",
+    "name": "Infinix ZERO Book",
+    "specifications": "Affordable laptops and budget gaming.",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "infinix-gt-book",
+    "brand": "Infinix",
+    "name": "Infinix GT Book",
+    "specifications": "Affordable laptops and budget gaming.",
+    "images": [
+      "/laptops/26.webp"
+    ]
+  },
+  {
+    "id": "gigabyte-g5",
+    "brand": "Gigabyte",
+    "name": "Gigabyte G5",
+    "specifications": "Gaming and professional editing.",
+    "images": [
+      "/laptops/27.webp"
+    ]
+  },
+  {
+    "id": "gigabyte-g6",
+    "brand": "Gigabyte",
+    "name": "Gigabyte G6",
+    "specifications": "Gaming and professional editing.",
+    "images": [
+      "/laptops/20.webp"
+    ]
+  },
+  {
+    "id": "gigabyte-aorus-15",
+    "brand": "Gigabyte",
+    "name": "Gigabyte AORUS 15",
+    "specifications": "Gaming and professional editing.",
+    "images": [
+      "/laptops/21.webp"
+    ]
+  },
+  {
+    "id": "gigabyte-aorus-16x",
+    "brand": "Gigabyte",
+    "name": "Gigabyte AORUS 16X",
+    "specifications": "Gaming and professional editing.",
+    "images": [
+      "/laptops/22.webp"
+    ]
+  },
+  {
+    "id": "gigabyte-aorus-17",
+    "brand": "Gigabyte",
+    "name": "Gigabyte AORUS 17",
+    "specifications": "Gaming and professional editing.",
+    "images": [
+      "/laptops/23.webp"
+    ]
+  },
+  {
+    "id": "gigabyte-aero-16",
+    "brand": "Gigabyte",
+    "name": "Gigabyte AERO 16",
+    "specifications": "Gaming and professional editing.",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "honor-magicbook-x14",
+    "brand": "HONOR",
+    "name": "HONOR MagicBook X14",
+    "specifications": "Thin and light laptops.",
+    "images": [
+      "/laptops/8.webp"
+    ]
+  },
+  {
+    "id": "honor-magicbook-x16",
+    "brand": "HONOR",
+    "name": "HONOR MagicBook X16",
+    "specifications": "Thin and light laptops.",
+    "images": [
+      "/laptops/9.webp"
+    ]
+  },
+  {
+    "id": "honor-magicbook-15",
+    "brand": "HONOR",
+    "name": "HONOR MagicBook 15",
+    "specifications": "Thin and light laptops.",
+    "images": [
+      "/laptops/10.webp"
+    ]
+  },
+  {
+    "id": "honor-magicbook-pro",
+    "brand": "HONOR",
+    "name": "HONOR MagicBook Pro",
+    "specifications": "Thin and light laptops.",
+    "images": [
+      "/laptops/11.webp"
+    ]
+  },
+  {
+    "id": "xiaomi-mi-notebook-14",
+    "brand": "Xiaomi",
+    "name": "Xiaomi Mi Notebook 14",
+    "specifications": "Productivity and student laptops.",
+    "images": [
+      "/laptops/8.webp"
+    ]
+  },
+  {
+    "id": "xiaomi-mi-notebook-ultra",
+    "brand": "Xiaomi",
+    "name": "Xiaomi Mi Notebook Ultra",
+    "specifications": "Productivity and student laptops.",
+    "images": [
+      "/laptops/9.webp"
+    ]
+  },
+  {
+    "id": "xiaomi-mi-notebook-pro",
+    "brand": "Xiaomi",
+    "name": "Xiaomi Mi Notebook Pro",
+    "specifications": "Productivity and student laptops.",
+    "images": [
+      "/laptops/10.webp"
+    ]
+  },
+  {
+    "id": "redmibook-15-pro",
+    "brand": "Redmi",
+    "name": "RedmiBook 15 Pro",
+    "specifications": "Productivity and student laptops.",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "redmibook-e-learning-edition",
+    "brand": "Redmi",
+    "name": "RedmiBook e-Learning Edition",
+    "specifications": "Productivity and student laptops.",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "tecno-megabook-t1",
+    "brand": "TECNO",
+    "name": "TECNO MEGABOOK T1",
+    "specifications": "Affordable productivity laptops.",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "tecno-megabook-s1",
+    "brand": "TECNO",
+    "name": "TECNO MEGABOOK S1",
+    "specifications": "Affordable productivity laptops.",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "motorola-moto-book-60",
+    "brand": "Motorola",
+    "name": "Motorola Moto Book 60",
+    "specifications": "Thin and light productivity laptops.",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "primebook-4g",
+    "brand": "Primebook",
+    "name": "Primebook 4G",
+    "specifications": "Affordable android-based education laptops.",
+    "images": [
+      "/laptops/18.webp"
+    ]
+  },
+  {
+    "id": "primebook-wi-fi",
+    "brand": "Primebook",
+    "name": "Primebook Wi-Fi",
+    "specifications": "Affordable android-based education laptops.",
+    "images": [
+      "/laptops/19.webp"
+    ]
+  },
+  {
+    "id": "primebook-2-series",
+    "brand": "Primebook",
+    "name": "Primebook 2 series",
+    "specifications": "Affordable android-based education laptops.",
+    "images": [
+      "/laptops/16.webp"
+    ]
+  },
+  {
+    "id": "reliance-jio-jiobook",
+    "brand": "Reliance Jio",
+    "name": "Reliance Jio JioBook",
+    "specifications": "Basic education and internet browsing.",
+    "images": [
+      "/laptops/17.webp"
+    ]
+  },
+  {
+    "id": "realme-book-slim",
+    "brand": "Realme",
+    "name": "Realme Book Slim",
+    "specifications": "Lightweight productivity laptops.",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "realme-book-prime",
+    "brand": "Realme",
+    "name": "Realme Book Prime",
+    "specifications": "Lightweight productivity laptops.",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "avita-essential",
+    "brand": "AVITA",
+    "name": "AVITA Essential",
+    "specifications": "Budget laptops.",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "avita-liber",
+    "brand": "AVITA",
+    "name": "AVITA Liber",
+    "specifications": "Budget laptops.",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "avita-liber-v",
+    "brand": "AVITA",
+    "name": "AVITA Liber V",
+    "specifications": "Budget laptops.",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "avita-pura",
+    "brand": "AVITA",
+    "name": "AVITA Pura",
+    "specifications": "Budget laptops.",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "avita-magus",
+    "brand": "AVITA",
+    "name": "AVITA Magus",
+    "specifications": "Budget laptops.",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "chuwi-herobook-pro",
+    "brand": "CHUWI",
+    "name": "CHUWI HeroBook Pro",
+    "specifications": "Affordable compact laptops.",
+    "images": [
+      "/laptops/3.webp"
+    ]
+  },
+  {
+    "id": "chuwi-gemibook",
+    "brand": "CHUWI",
+    "name": "CHUWI GemiBook",
+    "specifications": "Affordable compact laptops.",
+    "images": [
+      "/laptops/0.webp"
+    ]
+  },
+  {
+    "id": "chuwi-corebook-x",
+    "brand": "CHUWI",
+    "name": "CHUWI CoreBook X",
+    "specifications": "Affordable compact laptops.",
+    "images": [
+      "/laptops/1.webp"
+    ]
+  },
+  {
+    "id": "chuwi-minibook-x",
+    "brand": "CHUWI",
+    "name": "CHUWI MiniBook X",
+    "specifications": "Affordable compact laptops.",
+    "images": [
+      "/laptops/2.webp"
+    ]
+  },
+  {
+    "id": "razer-blade-14",
+    "brand": "Razer",
+    "name": "Razer Blade 14",
+    "specifications": "Premium gaming laptops, sometimes sold through importers.",
+    "images": [
+      "/laptops/24.webp"
+    ]
+  },
+  {
+    "id": "razer-blade-15",
+    "brand": "Razer",
+    "name": "Razer Blade 15",
+    "specifications": "Premium gaming laptops, sometimes sold through importers.",
+    "images": [
+      "/laptops/25.webp"
+    ]
+  },
+  {
+    "id": "razer-blade-16",
+    "brand": "Razer",
+    "name": "Razer Blade 16",
+    "specifications": "Premium gaming laptops, sometimes sold through importers.",
+    "images": [
+      "/laptops/26.webp"
+    ]
+  },
+  {
+    "id": "razer-blade-18",
+    "brand": "Razer",
+    "name": "Razer Blade 18",
+    "specifications": "Premium gaming laptops, sometimes sold through importers.",
+    "images": [
+      "/laptops/27.webp"
+    ]
+  },
+  {
+    "id": "colorful-evol-p15",
+    "brand": "COLORFUL",
+    "name": "COLORFUL EVOL P15",
+    "specifications": "Gaming laptops.",
+    "images": [
+      "/laptops/20.webp"
+    ]
+  },
+  {
+    "id": "colorful-evol-x15",
+    "brand": "COLORFUL",
+    "name": "COLORFUL EVOL X15",
+    "specifications": "Gaming laptops.",
+    "images": [
+      "/laptops/21.webp"
+    ]
+  },
+  {
+    "id": "colorful-meow-series",
+    "brand": "COLORFUL",
+    "name": "COLORFUL MEOW series",
+    "specifications": "Gaming laptops.",
+    "images": [
+      "/laptops/22.webp"
+    ]
+  }
+]

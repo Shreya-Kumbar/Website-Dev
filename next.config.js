@@ -1,1 +1,1 @@
-module.exports=process.env.PREVIEW ? {output:"export", trailingSlash:true}:{}
+module.exports = process.env.PREVIEW === "1" ? {output:"export", trailingSlash:true} : {}

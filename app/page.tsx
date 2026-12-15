@@ -1,3 +1,5 @@
+import {Find} from "./find"
+import { Promotions } from "./promos";
 import { shop, maps, read, art, base } from "./data";
 import { Cards } from "./ui";
 import Visit from "./visit";
@@ -21,6 +23,10 @@ export default async function Home() {
   ]);
   return (
     <>
+      <form action="/products/" className="wrap quickfind" role="search">
+        <Find items={p}/>
+        <button className="btn">Search</button>
+      </form>
       <section className="hero">
         <div className="wrap split">
           <div>
@@ -68,6 +74,9 @@ export default async function Home() {
           ))}
         </div>
       </div>
+      <section className="wrap">
+        <Promotions items={p} store={s} />
+      </section>
       <section className="wrap blockspace">
         <div className="title">
           <h2>Shop by category</h2>
