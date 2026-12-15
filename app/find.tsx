@@ -21,10 +21,10 @@ export function Find({items,query,change}:{items:any[],query?:string,change?:(v:
  onKeyDown={e=>{
  if(e.key==="Escape"){e.preventDefault();show(false);I(-1)}
  if(["ArrowDown","ArrowUp"].includes(e.key)&&matches.length){e.preventDefault();const n=e.key==="ArrowDown"?(index+1)%matches.length:index<=0?matches.length-1:index-1;I(n);document.getElementById(id+n)?.scrollIntoView({block:"nearest"})}
- if(e.key==="Enter"){if(matches[index]){e.preventDefault();window.location.assign("/products/"+matches[index].id+"/")}else show(false)}
+ if(e.key==="Enter"){if(matches[index]){e.preventDefault();window.location.assign("/products/details/?id=" + matches[index].id)}else show(false)}
  }}/>
  {visible&&<div className="suggest" id={id} role="listbox" aria-label="Matching products">
- {matches.map((p,i)=><a key={p.id} role="option" aria-selected={i===index} id={id+i} href={"/products/"+p.id+"/"}><img alt="" src={p.images?.[0]||art(p.category)}/><div><b>{p.name}</b><small>{p.category} · {p.example&&p.price?"Reference price · ":""}{price(p)}</small></div></a>)}
+ {matches.map((p,i)=><a key={p.id} role="option" aria-selected={i===index} id={id+i} href={"/products/details/?id=" + p.id}><img alt="" src={p.images?.[0]||art(p.category)}/><div><b>{p.name}</b><small>{p.category} · {p.example&&p.price?"Reference price · ":""}{price(p)}</small></div></a>)}
  {!matches.length&&<div className="p-4">No matches. Try a brand, model or category.</div>}
  </div>}</div>
 }

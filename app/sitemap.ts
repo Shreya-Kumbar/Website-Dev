@@ -9,8 +9,5 @@ export default async function sitemap() {
     "/about",
     "/services",
     "/offers",
-    ...(await read("products"))
-      .filter((p) => !p.example)
-      .map((p) => "/products/" + p.id),
   ].map((path) => ({ url: base + path }));
 }

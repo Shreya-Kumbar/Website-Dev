@@ -114,7 +114,7 @@ export function Promotions({ store, items, full = false }: any) {
   );
   const show = s.offer_on && (!s.offer_item || (item && item.stock !== false));
   const href = item
-    ? "/products/" + item.id + "/"
+    ? "/products/details/?id=" + item.id
     : "/products/?category=Laptops";
   const featured = deals.length
     ? deals
@@ -154,7 +154,7 @@ export function Promotions({ store, items, full = false }: any) {
           <h3>{deals.length ? "Discounted products" : "Explore products"}</h3>
           <div>
             {featured.map((p: any) => (
-              <a href={"/products/" + p.id + "/"} key={p.id}>
+              <a href={"/products/details/?id=" + p.id} key={p.id}>
                 <img src={p.images?.[0] || art(p.category)} alt="" />
                 <strong>
                   {p.example ? "Example · " : ""}

@@ -32,8 +32,3 @@ database/DevComputer.sqlite is a portable offline catalog. Open it in DB Browser
 
 The Next.js website uses Supabase for shared data. It does not write directly to the offline SQLite file. New installations use schema.sql. Existing sites already running the previous repairs version use laptop-fields.sql only. Optionally run database/drafts.sql in Supabase SQL Editor to add 267 unpublished laptop records. To regenerate the import after updating SQLite use Node 24 and run node database/export-drafts.mjs. This adds new SKUs only and never updates existing SKUs. The import omits reference prices, example warranties and generated images. Upload genuine photos in the admin editor, verify each configuration and set its price, stock and visibility before publishing.
 Preview illustrations: the 267 laptop records use 35 shared illustrative images. These are not manufacturer photos. The SQLite photos table includes each image. The Supabase draft importer deliberately skips sample images.
-
-## Deploy from GitHub
-Import adityaraj3532/Website-Dev on Netlify, choose main as the production branch and leave builds enabled. netlify.toml sets the production Next.js build. Leave PREVIEW unset. Set NEXT_PUBLIC_SITE_URL to the final HTTPS domain when available. Without Supabase this is a demonstration catalog with example products and local-only owner changes. Verify inventory and configure Supabase before advertising the site.
-
-The working SQLite file is ignored by Git. To recreate the offline example database from the repository, run node database/init.mjs from the project root with Node 24.

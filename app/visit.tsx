@@ -1,6 +1,8 @@
+"use client";
+import {useStore} from "./live";
 import { shop, maps, wa } from "./data";
-export default async function Visit() {
-  const s = await shop();
+export default function StoreView(){
+ const {s,c,p}=useStore();
   return (
     <section className="wrap blockspace grid md:grid-cols-2 gap-8">
       <div>

@@ -307,3 +307,30 @@
   color: #155cea;
   text-decoration: underline;
 }
+.portal .checkProduct{margin:auto;border:0;border-radius:20px;padding:22px;color:#102b55;background:white;width:min(540px,94vw);max-height:90dvh;overflow:auto;overflow-wrap:anywhere}
+.checkProduct::backdrop{background:#051e4477}
+.checkPhotos{display:flex;overflow:auto;background:#f5f8fe;border-radius:14px;margin:10px 0 16px;scroll-snap-type:x mandatory}
+.checkPhotos img{object-fit:contain;width:100%;height:clamp(120px,25vh,230px);flex:none;scroll-snap-align:start;padding:14px}
+.portal .checkProduct h2{font-size:23px;margin:8px 0}
+.checkProduct strong{display:block;color:#1257d8;font-size:21px;margin-bottom:12px}
+.checkRow{display:grid;grid-template-columns:40% 1fr;gap:10px;border-top:1px solid #dee6f2;padding:10px 0;white-space:pre-wrap}
+.checkRow b{text-transform:capitalize}
+.checkProduct .primary{width:100%;margin-top:14px}
+.categoryPicker{padding:0 0 18px;margin-bottom:14px;border-bottom:1px solid #dde5ef}
+.categoryPicker h3{font-size:18px;margin:0 0 12px}
+.categoryButtons{display:flex;flex-wrap:wrap;gap:8px}
+.portal .categoryButtons button{border:1px solid #d7e1f1;background:#f5f8ff;gap:8px}
+.portal .categoryButtons button.chosen{background:#145cea;color:white;border-color:#145cea}
+.categoryButtons small{font-size:12px;border-radius:20px;padding:2px 6px;background:#849ac329;color:inherit}
+.portal button.featuredOn{color:#805400;background:#fff0bc}
+.portal button.featuredOff{color:#145cea;background:#e9f1ff}
+.configFilters{border-bottom:1px solid #dde5ef;padding:0 0 18px;margin-bottom:16px}
+.configFilters h3{font-size:18px;margin:8px 0 14px}
+.configGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:12px}
+.configGrid label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.configGrid select{width:100%;min-width:0;border:1px solid #cbd8e9;border-radius:8px;background:white;padding:10px;color:#14294a}
+.scanPanel form,.scanResult form{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:16px 0}
+.scanPanel label{display:grid;gap:6px;font-weight:600;flex:1;min-width:140px}
+.scanPanel input,.scanPanel select{border:1px solid #cbd8e9;border-radius:8px;padding:10px;background:white;color:#14294a;width:100%}
+.scanResult{padding:16px;background:#f3f7ff;border-radius:12px;margin-top:16px}
+.scanResult label{margin:12px 0}

@@ -1,3 +1,5 @@
+"use client";
+import {useStore} from "../../live";
 import { attributes } from "../../attributes";
 import { Stock } from "../../promos";
 import { titles } from "../../laptops";
@@ -6,28 +8,11 @@ import { notFound } from "next/navigation";
 import { ReviewSection } from "../../reviews";
 import { ShieldCheck } from "lucide-react";
 import { Gallery } from "../../ui";
-export async function generateStaticParams() {
-  return (await read("products")).map(({ id }) => ({ id }));
-}
-async function product(params: any) {
-  const { id } = await params;
-  const p = (await read("products")).find((x) => x.id === id);
-  if (!p) notFound();
-  return p;
-}
-export async function generateMetadata({ params }: any) {
-  const p = await product(params);
-  return {
-    title: p.name + " | Dev Computer Sitamarhi",
-    description: p.specifications || p.name,
-    robots: p.example ? { index: false } : undefined,
-    alternates: { canonical: "/products/" + p.id },
-    openGraph: { title: p.name, images: p.images || [] },
-  };
-}
-export default async function Page({ params }: any) {
-  const p = await product(params),
-    s = await shop();
+export default function Details(){
+ const {p:list,s}=useStore();
+ const id=new URLSearchParams(window.location.search).get("id");
+ const p=list.find(x=>x.id===id);
+ if(!p)return <p className="wrap py-10">Product unavailable. <a href="/products/">Browse products</a></p>;
   return (
     <section className="wrap blockspace detail">
       {!p.example && (
@@ -48,7 +33,7 @@ export default async function Page({ params }: any) {
                       "@type": "Offer",
                       priceCurrency: "INR",
                       price: p.price,
-                      url: base + "/products/" + p.id,
+                      url: base + "/products/details/?id=" + p.id,
                       availability:
                         "https://schema.org/" +
                         (p.stock ? "InStock" : "OutOfStock"),

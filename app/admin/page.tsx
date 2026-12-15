@@ -1,11 +1,15 @@
 "use client";
+import {Scanner} from "./scanner";
+import {brandOptions} from "./brands";
+import {ConfigFilters,filterValue} from "./filters";
+import { shopPhone } from "./phone";
 import { attributes } from "../attributes";
 import { Controls } from "../promos";
 import { Wrench } from "lucide-react";
 import { ReviewSection } from "../reviews";
 import { Star } from "lucide-react";
 import { choices, titles } from "../laptops";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { db, defaults, examples, cats, art, price } from "../data";
 import {
   Package,
@@ -28,6 +32,7 @@ const configured = !!(
 const demoKey = "dev-computer-practice-v1";
 const fields = [
   "name",
+  "barcode",
   "brand",
   "processor",
   "ram",
@@ -42,6 +47,7 @@ const fields = [
   ...Object.keys(attributes),
 ];
 const labels: any = {
+  barcode: "Barcode",
   price: "Selling price (₹)",
   discount: "Discount (%)",
   ram: "RAM",
@@ -56,6 +62,7 @@ const tabs = [
   "Offers & repairs",
 ];
 export default function Admin() {
+  const [setup,setSetup]=useState(false);
   const [data, D] = useState<any>(),
     [edit, E] = useState<any>({}),
     [msg, M] = useState(""),
@@ -63,9 +70,24 @@ export default function Admin() {
     [page, P] = useState("Products"),
     [filter, F] = useState("All products"),
     [query, Q] = useState("");
+  const [formCategory,setFormCategory]=useState("");
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [preview, show] = useState<any>(null);
+  useEffect(() => {
+    if (!preview) return;
+    dialog.current?.showModal();
+    return () => preview.urls?.forEach((url:string) => URL.revokeObjectURL(url));
+  }, [preview]);
+  function previewForm(form: HTMLFormElement) {
+    const f = new FormData(form);
+    const urls = (f.getAll("photos") as File[]).filter(file => file.size).map(file => URL.createObjectURL(file));
+    show({...Object.fromEntries(f), price:f.get("price") || null, stock:f.has("stock"),
+      published:f.has("published"), images:[...f.getAll("keep"), ...urls], urls});
+  }
   function go(p: string, item: any = {}) {
     P(p);
     E(item);
+    setFormCategory(item.category || "");
     M("");
     window.scrollTo(0, 0);
   }
@@ -108,8 +130,10 @@ export default function Admin() {
       }
       if (page !== next) {
         go(next);
-        F("All products");
-        Q("");
+        if (page !== "Edit product") {
+          F("All products");
+          Q("");
+        }
       }
       M(message);
     } catch (e: any) {
@@ -188,9 +212,12 @@ export default function Admin() {
           category: f.get("category"),
           published: f.has("published"),
           stock: f.has("stock"),
+          featured: f.has("featured"),
         };
         for (const k of fields) if (f.has(k)) row[k] = String(f.get(k)).trim();
         if (!row.name) throw Error("Enter a product name");
+        row.barcode = row.barcode || null;
+        if(row.barcode && row.barcode.length>128) throw Error("Barcode must be at most 128 characters");
         row.price = row.price ? Number(row.price) : null;
         row.discount = Number(row.discount);
         row.images = f.getAll("keep");
@@ -246,14 +273,23 @@ export default function Admin() {
       "Product saved",
     );
   }
+  const [categoryFilter, setCategoryFilter] = useState("");
+  const [config, setConfig] = useState<Record<string,string>>({});
+  const [limit, setLimit] = useState(30);
   const products: any[] = data?.products || [];
+  const categoryNames: string[] = Array.from(new Set<string>([
+    ...(data?.categories || []).map((c:any) => c.name),
+    ...products.map(p => p.category).filter(Boolean),
+  ])).sort((a,b)=>a.localeCompare(b));
   const groups: any = {
     "All products": products,
     "In stock": products.filter((p) => p.stock),
     "Out of stock": products.filter((p) => p.stock === false),
     Drafts: products.filter((p) => !p.published),
+    Featured: products.filter(p => p.featured),
   };
-  const results = groups[filter].filter((p: any) =>
+  const results = groups[filter].filter((p: any) => (!categoryFilter || p.category === categoryFilter) &&
+    Object.entries(config).every(([k,v])=>!v || filterValue(p,k)===v) &&
     [p.name, p.category, p.brand]
       .join(" ")
       .toLowerCase()
@@ -294,6 +330,15 @@ if(saved&&!saved.indiaImported){
               }
               return;
             }
+            if(setup){
+              B(true);
+              client.auth.signUp({email:String(f.get("email")).trim(),password:String(f.get("password"))})
+              .then(({error})=>{
+                if(error)M(error.message);
+                else {setSetup(false);M("Check your email to confirm your account. Then return here and sign in.")}
+              }).catch(()=>M("Unable to reach Supabase. Try again.")).finally(()=>B(false));
+              return;
+            }
             run(
               async () => {
                 await check(
@@ -312,7 +357,7 @@ if(saved&&!saved.indiaImported){
           <h2>Owner portal</h2>
           {configured ? (
             <>
-              <p>Sign in to manage your store.</p>
+              <p>{setup ? "Use the designated owner email and choose a password of at least 12 characters." : "Sign in to manage your store."}</p>
               <label>
                 Email
                 <input
@@ -328,7 +373,7 @@ if(saved&&!saved.indiaImported){
                   type="password"
                   required
                   name="password"
-                  autoComplete="current-password"
+                  minLength={setup?12:1} autoComplete={setup?"new-password":"current-password"}
                 />
               </label>
             </>
@@ -339,8 +384,9 @@ if(saved&&!saved.indiaImported){
             </p>
           )}
           <button disabled={busy} className="primary">
-            {configured ? "Sign in" : "Open demo"} <ArrowRight size={17} />
+            {configured ? setup ? "Send confirmation email" : "Sign in" : "Open demo"} <ArrowRight size={17} />
           </button>
+          {configured && <button disabled={busy} type="button" onClick={()=>{setSetup(!setup);M("")}}>{setup?"Back to sign in":"First time? Set up owner access"}</button>}
           {status}
         </form>
       </div>
@@ -350,6 +396,7 @@ if(saved&&!saved.indiaImported){
       <div className="wrap">
         <div className="bar">
           <b>Owner portal</b>
+          <a href="/" target="_blank" rel="noopener" style={{color:"#145cea",fontWeight:700}}>View store ↗</a>
           <button
             onClick={async () => {
               if (client) await client.auth.signOut({ scope: "local" });
@@ -370,6 +417,18 @@ if(saved&&!saved.indiaImported){
             in this browser only. Other edits stay in the dashboard.
           </aside>
         )}
+        <dialog className="checkProduct" ref={dialog} onClose={()=>show(null)} aria-label="Product preview">
+          {preview && <>
+            <div className="bar"><b>{preview.urls ? "Unsaved preview" : "Saved product"}</b>
+            <button autoFocus onClick={()=>dialog.current?.close()}>Close ×</button></div>
+            <div className="checkPhotos">{(preview.images?.length ? preview.images : [art(preview.category || "Laptops")]).map((url:string,i:number)=><img key={i} alt={"Product image "+(i+1)} src={url}/>)}</div>
+            <small>{preview.category} · {preview.published ? "Published" : "Draft"} · {preview.stock ? "In stock" : "Out of stock"}</small>
+            <h2>{preview.name || "Untitled product"}</h2>
+            <strong>{price(preview)} {Number(preview.discount)>0 && " · "+preview.discount+"% off"}</strong>
+            {fields.filter(k=>!["name","price","discount"].includes(k) && preview[k]).map(k=><div className="checkRow" key={k}><b>{titles[k] || labels[k] || k}</b><span>{preview[k]}</span></div>)}
+            <button className="primary" onClick={()=>{dialog.current?.close();if(!preview.urls)go("Edit product",preview)}}>{preview.urls ? "Back to editor" : "Edit product"}</button>
+          </>}
+        </dialog>
         <fieldset disabled={busy}>
           <div className="tabs">
             {tabs.map((t, i) => {
@@ -387,6 +446,7 @@ if(saved&&!saved.indiaImported){
                 </button>
               );
             })}
+            <button type="button" className={page==="Barcode scanner"?"chosen":""} onClick={()=>go("Barcode scanner")}>▥ Barcode scanner</button>
           </div>
           <div className="bar">
             <h2>{page}</h2>
@@ -398,7 +458,10 @@ if(saved&&!saved.indiaImported){
             )}
           </div>
           {status}
-          {page === "Offers & repairs" ? (
+          {page === "Barcode scanner" ? (
+            <Scanner products={products} refresh={()=>run(async()=>{},"Barcode scanner","")}
+              open={(p,isNew)=>go(isNew?"Add product":"Edit product",p)} />
+          ) : page === "Offers & repairs" ? (
             <Controls
               data={data}
               save={(row: any) =>
@@ -429,7 +492,7 @@ if(saved&&!saved.indiaImported){
                   <button
                     className={filter === k ? "chosen" : ""}
                     key={k}
-                    onClick={() => F(k)}
+                    onClick={() => {F(k); setLimit(30)}}
                   >
                     {k}
                     <strong>{groups[k].length}</strong>
@@ -437,23 +500,44 @@ if(saved&&!saved.indiaImported){
                 ))}
               </div>
               <section>
+                <div className="categoryPicker">
+                  <h3>Browse by category</h3>
+                  <div className="categoryButtons">
+                    {["", ...categoryNames].map(name => (
+                      <button type="button" key={name} aria-pressed={categoryFilter === name}
+                        className={categoryFilter === name ? "chosen" : ""}
+                        onClick={()=>{setCategoryFilter(name);setConfig({});setLimit(30)}}>
+                        {name || "All categories"} <small>{name ? products.filter(p=>p.category===name).length : products.length}</small>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <ConfigFilters category={categoryFilter}
+                  products={products.filter(p=>p.category===categoryFilter)}
+                  selected={config} onChange={v=>{setConfig(v);setLimit(30)}} />
                 <div className="bar">
                   <label className="find">
                     <Search size={18} />
                     <input
                       placeholder="Search name, brand or category"
                       value={query}
-                      onChange={(e) => Q(e.target.value)}
+                      onChange={(e) => {Q(e.target.value);setLimit(30)}}
                     />
                   </label>
                   <span>{results.length} results</span>
                 </div>
-                {results.map((p: any) => (
+                {results.slice(0,limit).map((p: any) => (
                   <article key={p.id}>
                     <img alt="" src={p.images?.[0] || art(p.category)} />
                     <div>
                       <b>{p.name}</b>
+                      <button type="button" style={{color:"#145cea",padding:"4px 8px"}} onClick={()=>show(p)}>Preview</button>
                       <small>{p.category}</small>
+                      <button type="button" aria-pressed={!!p.featured}
+                        className={p.featured ? "featuredOn" : "featuredOff"}
+                        onClick={()=>mutate("products",p.id,{featured:!p.featured})}>
+                        {p.featured ? "★ Featured" : "☆ Feature product"}
+                      </button>
                     </div>
                     <b>{price(p)}</b>
                     <button
@@ -491,6 +575,7 @@ if(saved&&!saved.indiaImported){
                     </button>
                   </article>
                 ))}
+                {results.length > limit && <button type="button" className="primary" onClick={()=>setLimit(n=>n+30)}>Show more products</button>}
                 {!results.length && (
                   <p>
                     No matching products. Try another filter or add a product.
@@ -551,25 +636,29 @@ if(saved&&!saved.indiaImported){
               className="editor"
               onSubmit={(e) => {
                 e.preventDefault();
-                mutate(
-                  "shop_details",
-                  1,
-                  Object.fromEntries(new FormData(e.currentTarget)),
-                );
+                const form = new FormData(e.currentTarget);
+                const phone = shopPhone(String(form.get("phone") || ""));
+                if (!phone) {
+                  M("Enter a 10-digit WhatsApp number, with or without +91.");
+                  e.currentTarget.querySelector<HTMLInputElement>('input[name="phone"]')?.focus();
+                  return;
+                }
+                form.set("phone", phone);
+                mutate("shop_details", 1, Object.fromEntries(form));
               }}
             >
               {Object.keys(defaults).map((k) => (
                 <label key={k}>
                   {k === "phone"
-                    ? "WhatsApp phone (+91 followed by 10 digits)"
+                    ? "WhatsApp number (10 digits, +91 optional)"
                     : k === "alternate"
                       ? "Alternate phone"
                       : k}
                   <input
                     required
                     name={k}
-                    type={k === "email" ? "email" : "text"}
-                    pattern={k === "phone" ? "[+]91[0-9]{10}" : undefined}
+                    type={k === "email" ? "email" : k === "phone" ? "tel" : "text"}
+                    placeholder={k === "phone" ? "10-digit mobile number" : undefined}
                     defaultValue={data.store[k]}
                   />
                 </label>
@@ -580,14 +669,17 @@ if(saved&&!saved.indiaImported){
             <form className="editor" onSubmit={save}>
               <label>
                 Category
-                <select required name="category" defaultValue={edit.category}>
+                <select required name="category" value={formCategory} onChange={e=>setFormCategory(e.target.value)}>
                   <option value="">Choose category</option>
                   {data.categories.map((c: any) => (
                     <option key={c.name}>{c.name}</option>
                   ))}
                 </select>
               </label>
-              {Object.entries(choices).map(([k, opts]) => (
+              <datalist id="category-brands">
+                {brandOptions(formCategory,products,choices.brand).map(brand=><option key={brand} value={brand}/>)}
+              </datalist>
+              {Object.entries(choices).filter(([k])=>k!=="brand" && formCategory.toLowerCase()==="laptops").map(([k, opts]) => (
                 <datalist key={k} id={"opts-" + k}>
                   {opts.map((x) => (
                     <option key={x} value={x} />
@@ -607,7 +699,8 @@ if(saved&&!saved.indiaImported){
                       />
                     ) : (
                       <input
-                        list={choices[k] ? "opts-" + k : undefined}
+                        key={k==="brand" ? formCategory : k}
+                        list={k==="brand" ? "category-brands" : choices[k] && formCategory.toLowerCase()==="laptops" ? "opts-" + k : undefined}
                         required={k === "name"}
                         name={k}
                         type={
@@ -616,7 +709,7 @@ if(saved&&!saved.indiaImported){
                         min={k === "price" ? 1 : 0}
                         max={k === "discount" ? 99 : 99999999}
                         step={k === "price" ? 0.01 : 1}
-                        defaultValue={edit[k]}
+                        defaultValue={k==="brand" && formCategory!==edit.category ? "" : edit[k]}
                         placeholder={
                           k === "price" ? "Blank for contact pricing" : ""
                         }
@@ -682,6 +775,11 @@ if(saved&&!saved.indiaImported){
                 />{" "}
                 Publish on website
               </label>
+              <label className="wide">
+                <input name="featured" type="checkbox" defaultChecked={edit.featured}/> Feature on homepage
+                <small>Featured products appear on the homepage once published.</small>
+              </label>
+              <button type="button" className="wide" style={{background:"#e7f0ff",color:"#134fbf"}} onClick={e=>previewForm(e.currentTarget.form!)}>Preview changes</button>
               <button type="button" onClick={() => go("Products")}>
                 Cancel
               </button>

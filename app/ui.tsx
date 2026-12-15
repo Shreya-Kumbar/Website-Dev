@@ -52,6 +52,7 @@ export function Header({ s }: any) {
           "Laptop Repairs",
           "About Us",
           "Contact",
+          "Admin",
         ].map((t, i) => {
           const u = [
             "/",
@@ -60,6 +61,7 @@ export function Header({ s }: any) {
             "/services/",
             "/about/",
             "/contact/",
+            "/admin/",
           ][i];
           return (
             <a
@@ -93,7 +95,7 @@ export function Cards({ list }: any) {
   return (
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {list.map((p: any) => (
-        <a className="card" href={"/products/" + p.id + "/"} key={p.id}>
+        <a className="card" href={"/products/details/?id=" + p.id} key={p.id}>
           <img alt={p.name} src={p.images?.[0] || art(p.category)} />
           <small>
             {p.example
@@ -178,7 +180,7 @@ function Rows({ list }: any) {
   return (
     <div className="listing">
       {list.slice(0,limit).map((p: any) => (
-        <a className="product-row" key={p.id} href={"/products/" + p.id + "/"}>
+        <a className="product-row" key={p.id} href={"/products/details/?id=" + p.id}>
           <img alt={p.name} src={p.images?.[0] || art(p.category)} />
           <div>
             <small>

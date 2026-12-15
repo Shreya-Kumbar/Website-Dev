@@ -1,7 +1,7 @@
 import india from "./india.json"
 import { createClient } from "@supabase/supabase-js";
-export const base = process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || "http://localhost:3000";
-export const db = () =>
+export const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const makeClient = () =>
   process.env.NEXT_PUBLIC_SUPABASE_URL &&
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
     ? createClient(
@@ -9,6 +9,11 @@ export const db = () =>
         process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
       )
     : null;
+const sessionClient = makeClient();
+export const db = () => sessionClient;
+const catalogClient = process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+ ? createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+ {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"public-catalog"}}) : null;
 export const defaults = {
   name: "Dev Computer",
   address:
@@ -134,7 +139,7 @@ const original = [
 const additions=india.filter(r=>r.id!=="lenovo-ideapad-slim-3").map(r=>({...r,example:true,category:"Laptops",images:r.images}))
 export const examples:any[]=[...original.map(p=>p.id==="example-0"?{...p,...india.find(r=>r.id==="lenovo-ideapad-slim-3"),id:p.id}:p),...additions]
 export async function read(table: string): Promise<any[]> {
-  const client = db();
+  const client = catalogClient;
   if (!client)
     return table === "products"
       ? examples

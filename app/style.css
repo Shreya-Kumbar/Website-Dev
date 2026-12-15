@@ -1220,3 +1220,5 @@ main h1,
 .suggest small{display:block;color:#526485}
 @media(max-width:640px){.quickfind .suggest{right:-90px}.suggest a{font-size:14px;padding:9px}.suggest img{width:48px}.suggest{max-height:40dvh}}
 .brand-options{max-height:320px;overflow:auto;min-width:0}.brand-options input[type=text],.brand-options>input{position:sticky;top:0;background:white}
+@media(min-width:961px) and (max-width:1250px){#shop-nav{gap:1.2vw;font-size:14px}}
+#shop-nav a[href="/admin/"]{color:#145cea;font-weight:700}
